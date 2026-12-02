@@ -931,7 +931,7 @@ L'échelle d'affichage des consignes Blender s'applique : 715 × 450 px au plus 
 | Figure | Fichier | Contenu | Mise en page |
 |---|---|---|---|
 | 4.1 | `placeholder_ch4_visuels_cibles_unreal.jpg` | Les visuels visés : la ConceptCar sur le plateau, dans le cyclo, au bord du parc | Pleine largeur |
-| 4.2 | `placeholder_plateau_outliner_unreal.jpg` | L'Outliner de `L_Plateau` : `ConceptCar`, `Mur`, `Sol`, l'*HDRI Backdrop*, `PPV_Global` | Côte à côte |
+| 4.2 | `placeholder_outliner_plateau_acteurs_unreal.jpg` | L'Outliner de `L_Plateau` : `ConceptCar`, `Mur`, `Sol`, l'*HDRI Backdrop*, `PPV_Global` | Côte à côte |
 | 4.3 | `placeholder_lumen_gi_on_off_unreal.jpg` | *Global Illumination > Method* sur *None*, puis *Lumen* : le dessous de la ConceptCar et ses passages de roue | Pleine largeur |
 | 4.4 | `placeholder_ppv_gi_reflections_method_unreal.jpg` | Les rubriques *Global Illumination* et *Reflections*, *Method* | Côte à côte |
 | 4.5 | `placeholder_view_mode_lumen_menu_unreal.jpg` | Le menu du mode d'affichage, sous-menu *Lumen* | Côte à côte |
@@ -956,7 +956,7 @@ L'échelle d'affichage des consignes Blender s'applique : 715 × 450 px au plus 
 
 | Figure | Fichier | Contenu | Mise en page |
 |---|---|---|---|
-| 4.22 | `placeholder_save_current_level_as_unreal.jpg` | Le menu *File*, *Save Current Level As* | Côte à côte |
+| 4.22 | `placeholder_file_menu_save_current_level_as_unreal.jpg` | Le menu *File*, *Save Current Level As* | Côte à côte |
 | 4.23 | `placeholder_place_actors_lights_unreal.jpg` | *Place Actors > Lights* : *Sun and Sky*, *HDRI Backdrop*, *Rect Light*, *Spot Light* | Côte à côte |
 | 4.24 | `placeholder_sun_sky_components_unreal.jpg` | Les composants de *Sun and Sky* dans les *Details* | Côte à côte |
 | 4.25 | `placeholder_sun_sky_details_unreal.jpg` | Les champs du lieu et du moment | Côte à côte |

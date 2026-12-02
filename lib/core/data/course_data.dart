@@ -113,8 +113,8 @@ class CourseData {
 
   // Les six chapitres suivent les six blocs du programme TRL01
   // (`_resources/initiation-unreal-engine-imagerie.md`), répartis sur cinq journées complètes.
-  // Les points clés reprennent les points du programme ; leurs ancres (`chN_secX_title`) seront
-  // confirmées par le plan de chaque chapitre.
+  // Les points clés sont les sections de chaque chapitre (ancres `chN_secX_title`), dans l'ordre du texte :
+  // `tool/convertir_chapitres.py` les affiche à chaque conversion.
   static const List<CourseChapter> chapters = [
     CourseChapter(
       route: '/chapter-1',
@@ -129,10 +129,14 @@ class CourseData {
       icon: LucideIcons.monitorPlay,
       modules: chapter1Modules,
       points: [
-        ChapterPoint(label: 'Temps réel et rendu hors ligne : Lumen, Nanite', targetModuleId: 'ch1_sec1_title'),
-        ChapterPoint(label: 'Interface et navigation dans la vue 3D', targetModuleId: 'ch1_sec2_title'),
-        ChapterPoint(label: 'Configuration d\'un projet : plugins, unités, couleurs', targetModuleId: 'ch1_sec3_title'),
-        ChapterPoint(label: 'Content Browser : arborescence et nomenclature', targetModuleId: 'ch1_sec4_title'),
+        ChapterPoint(label: 'Du lanceur au projet de la semaine', targetModuleId: 'ch1_sec1_title'),
+        ChapterPoint(label: 'Le temps réel au service de l\'image', targetModuleId: 'ch1_sec2_title'),
+        ChapterPoint(label: 'L\'interface de l\'éditeur', targetModuleId: 'ch1_sec3_title'),
+        ChapterPoint(label: 'Naviguer dans la vue 3D', targetModuleId: 'ch1_sec4_title'),
+        ChapterPoint(label: 'Configurer le projet pour l\'imagerie', targetModuleId: 'ch1_sec5_title'),
+        ChapterPoint(label: 'Ranger le projet : Content Browser, niveaux et nomenclature', targetModuleId: 'ch1_sec6_title'),
+        ChapterPoint(label: 'Placer et manipuler des objets', targetModuleId: 'ch1_sec7_title'),
+        ChapterPoint(label: 'Atelier : la mise en place sur le plateau', targetModuleId: 'ch1_sec8_title'),
       ],
     ),
     CourseChapter(
@@ -148,9 +152,10 @@ class CourseData {
       icon: LucideIcons.boxes,
       modules: chapter2Modules,
       points: [
-        ChapterPoint(label: 'Import polygonal FBX et USD : échelles, axes, pivots, normales', targetModuleId: 'ch2_sec1_title'),
-        ChapterPoint(label: 'Import CAO avec Datasmith : tessellation et hiérarchies', targetModuleId: 'ch2_sec2_title'),
-        ChapterPoint(label: 'Nanite et pièces transparentes', targetModuleId: 'ch2_sec3_title'),
+        ChapterPoint(label: 'Import polygonal : FBX et USD', targetModuleId: 'ch2_sec1_title'),
+        ChapterPoint(label: 'Import CAO avec Datasmith', targetModuleId: 'ch2_sec2_title'),
+        ChapterPoint(label: 'Nettoyage : hiérarchie, réparations et fusions', targetModuleId: 'ch2_sec3_title'),
+        ChapterPoint(label: 'Nanite et pièces transparentes', targetModuleId: 'ch2_sec4_title'),
       ],
     ),
     CourseChapter(
@@ -166,11 +171,12 @@ class CourseData {
       icon: LucideIcons.palette,
       modules: chapter3Modules,
       points: [
-        ChapterPoint(label: 'Canaux PBR, Master Material et Material Instances', targetModuleId: 'ch3_sec1_title'),
-        ChapterPoint(label: 'Projections triplanaires sans dépliage UV', targetModuleId: 'ch3_sec2_title'),
-        ChapterPoint(label: 'Decals et masques d\'usure', targetModuleId: 'ch3_sec3_title'),
-        ChapterPoint(label: 'Matériaux complexes : Clear Coat, composites, métaux, verre', targetModuleId: 'ch3_sec4_title'),
+        ChapterPoint(label: 'Canaux PBR, master material et Material Instances', targetModuleId: 'ch3_sec1_title'),
+        ChapterPoint(label: 'Finitions en projection triplanaire', targetModuleId: 'ch3_sec2_title'),
+        ChapterPoint(label: 'Décals et masques d\'usure', targetModuleId: 'ch3_sec3_title'),
+        ChapterPoint(label: 'Matériaux complexes : peinture multicouche, métal brossé, verre', targetModuleId: 'ch3_sec4_title'),
         ChapterPoint(label: 'Aperçu de Substrate', targetModuleId: 'ch3_sec5_title'),
+        ChapterPoint(label: 'Mise en situation : la Yaris habillée', targetModuleId: 'ch3_sec6_title'),
       ],
     ),
     CourseChapter(
@@ -186,11 +192,13 @@ class CourseData {
       icon: LucideIcons.sun,
       modules: chapter4Modules,
       points: [
-        ChapterPoint(label: 'Lumen : illumination globale et qualité de scène', targetModuleId: 'ch4_sec1_title'),
-        ChapterPoint(label: 'Extérieur : Sun & Sky, Sky Atmosphere, HDRI Backdrop', targetModuleId: 'ch4_sec2_title'),
-        ChapterPoint(label: 'Studio produit : Rect Lights et diffusion douce', targetModuleId: 'ch4_sec3_title'),
-        ChapterPoint(label: 'Profils photométriques IES', targetModuleId: 'ch4_sec4_title'),
-        ChapterPoint(label: 'Matériaux émissifs : écrans, rétroéclairages, voyants', targetModuleId: 'ch4_sec5_title'),
+        ChapterPoint(label: 'Le plateau : Lumen, l\'exposition et l\'éclairage par image', targetModuleId: 'ch4_sec1_title'),
+        ChapterPoint(label: 'Le soleil : Sun & Sky au bord du parc', targetModuleId: 'ch4_sec2_title'),
+        ChapterPoint(label: 'Le décor du parc : Fab, Megascans et dispersion PCG', targetModuleId: 'ch4_sec3_title'),
+        ChapterPoint(label: 'Le studio : le cyclo et les Rect Lights', targetModuleId: 'ch4_sec4_title'),
+        ChapterPoint(label: 'Les profils IES : des halos sur le fond courbe', targetModuleId: 'ch4_sec5_title'),
+        ChapterPoint(label: 'Un émissif de studio, puis votre studio', targetModuleId: 'ch4_sec6_title'),
+        ChapterPoint(label: 'Mise en situation : les émissifs de la Yaris', targetModuleId: 'ch4_sec7_title'),
       ],
     ),
     CourseChapter(
@@ -206,11 +214,14 @@ class CourseData {
       icon: LucideIcons.aperture,
       modules: chapter5Modules,
       points: [
-        ChapterPoint(label: 'Cine Camera Actor : objectifs, capteurs, profondeur de champ', targetModuleId: 'ch5_sec1_title'),
-        ChapterPoint(label: 'Exposition : ISO, vitesse, ouverture', targetModuleId: 'ch5_sec2_title'),
-        ChapterPoint(label: 'Post Process Volume : étalonnage avancé', targetModuleId: 'ch5_sec3_title'),
-        ChapterPoint(label: 'LUTs et courbe de ton', targetModuleId: 'ch5_sec4_title'),
-        ChapterPoint(label: 'Effets optiques : Bloom, vignettage, flares, aberration', targetModuleId: 'ch5_sec5_title'),
+        ChapterPoint(label: 'Cine Camera : objectifs, capteurs, profondeur de champ', targetModuleId: 'ch5_sec1_title'),
+        ChapterPoint(label: 'Composer une image', targetModuleId: 'ch5_sec2_title'),
+        ChapterPoint(label: 'Exposition : ISO, vitesse, ouverture', targetModuleId: 'ch5_sec3_title'),
+        ChapterPoint(label: 'Étalonnage dans le Post Process Volume', targetModuleId: 'ch5_sec4_title'),
+        ChapterPoint(label: 'Courbe de ton et LUT', targetModuleId: 'ch5_sec5_title'),
+        ChapterPoint(label: 'Effets d\'optique', targetModuleId: 'ch5_sec6_title'),
+        ChapterPoint(label: 'Atelier : quatre images prêtes à calculer', targetModuleId: 'ch5_sec7_title'),
+        ChapterPoint(label: 'Mise en situation : les caméras sur la Yaris', targetModuleId: 'ch5_sec8_title'),
       ],
     ),
     CourseChapter(
@@ -226,11 +237,11 @@ class CourseData {
       icon: LucideIcons.clapperboard,
       modules: chapter6Modules,
       points: [
-        ChapterPoint(label: 'Level Sequences et Sequencer', targetModuleId: 'ch6_sec1_title'),
-        ChapterPoint(label: 'Animation de caméras et d\'éléments', targetModuleId: 'ch6_sec2_title'),
-        ChapterPoint(label: 'High Resolution Screenshot pour valider les angles', targetModuleId: 'ch6_sec3_title'),
-        ChapterPoint(label: 'Movie Render Queue : anti-crénelage spatial et temporel', targetModuleId: 'ch6_sec4_title'),
-        ChapterPoint(label: 'Export d\'images et de séquences avec passes de rendu', targetModuleId: 'ch6_sec5_title'),
+        ChapterPoint(label: 'Valider les angles : High Resolution Screenshot', targetModuleId: 'ch6_sec1_title'),
+        ChapterPoint(label: 'La Level Sequence et le Sequencer', targetModuleId: 'ch6_sec2_title'),
+        ChapterPoint(label: 'Animer caméras et éléments', targetModuleId: 'ch6_sec3_title'),
+        ChapterPoint(label: 'Movie Render Queue : images fixes et séquences HD', targetModuleId: 'ch6_sec4_title'),
+        ChapterPoint(label: 'Passes de rendu, livraison, galerie et bilan', targetModuleId: 'ch6_sec5_title'),
       ],
     ),
   ];

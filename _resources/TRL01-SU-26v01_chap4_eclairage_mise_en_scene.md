@@ -53,7 +53,7 @@ Contrôle : le signet 1 rappelle votre vue avec `1`.
 
 ```side-by-side
 layout: "textLeft"
-imagePath: "assets/images/placeholder_plateau_outliner_unreal.jpg"
+imagePath: "assets/images/placeholder_outliner_plateau_acteurs_unreal.jpg"
 caption: "Figure 4.2 : L'Outliner de L_Plateau : ConceptCar, Mur, Sol, l'HDRI Backdrop et PPV_Global."
 title: "Ce que contient le plateau"
 ---
@@ -368,7 +368,7 @@ Vous ne touchez pas au plateau : vous en tirez une copie. Elle garde `PPV_Global
 
 ```side-by-side
 layout: "textLeft"
-imagePath: "assets/images/placeholder_save_current_level_as_unreal.jpg"
+imagePath: "assets/images/placeholder_file_menu_save_current_level_as_unreal.jpg"
 caption: "Figure 4.22 : Le menu File, avec Save Current Level As. Le raccourci est indiqué à droite."
 title: "Enregistrer une copie du niveau"
 ---
