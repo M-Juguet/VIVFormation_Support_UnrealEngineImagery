@@ -54,7 +54,7 @@ Le chapitre 5 a conçu des images composées, chacune avec son intention, et ens
 
 | Image | L'intention | Focale |
 |---|---|---|
-| Héros (16:9) | Trois quarts avant gauche, caméra basse (55 cm), depuis la diagonale du plateau, à 11,5 m. La voiture remplit les trois quarts du cadre, décalée à droite, l'avant ouvert sur l'espace libre ; les deux pans du mur filent vers le coin derrière elle ; le ciel occupe le quart haut | 70 mm |
+| Héros (16:9) | **Votre choix :** trois quarts avant gauche, caméra basse (55 cm), depuis la diagonale du plateau, à 11,5 m. La voiture sur le tiers droit, 35 % d'air devant elle ; le coin du mur au-dessus du toit. Une inclinaison de −4° fait monter le pan gauche du mur et la ligne de caisse vers l'avant : la voiture prend son élan. La version à 70 mm devient un défi | 50 mm |
 | Détail (1:1) | La roue avant gauche au premier plan, la ligne du flanc qui file, floue, vers l'arrière | 100 mm à f/2,8 |
 | Profil (16:9) | Le flanc gauche, à hauteur de caisse, un tiers d'air devant la voiture, le sommet du mur comme horizon | 40 mm (le recul est limité à 8,5 m) |
 | Situation (16:9) | Au parc, depuis le signet du chapitre 4 | 35 mm |
@@ -76,11 +76,11 @@ Les autres choix liés à ces images :
 7. **La séquence de la Yaris** tient en un plan, avec ses roues qui tournent ; le travelling devient un défi.
 8. **L'archive protégée** s'ouvre dès le matin du jour 2 : les fichiers de diagnostic viennent de la Yaris.
 
-## Vos questions
+## Vos décisions du 3 décembre, et ce qui reste à choisir
 
-1. **Le soleil de l'image héros,** devant la voiture et un peu sur sa droite, haut de 30 à 35° : vous convient-il ? On le confirmera à l'écran pendant la recette.
-2. **L'image héros à 70 mm,** qui remplit le cadre, ou à 50 mm, avec la voiture sur un tiers ? Le chapitre 5 propose 70 mm, et garde 50 mm en défi. Je recommande 70 mm : la focale longue flatte les proportions, et c'est le choix d'un photographe automobile.
-3. **Pendant la recette,** deux choix restent à faire ensemble à l'écran : l'HDRI et les textures du décor.
+- **L'image héros :** 50 mm, la voiture sur un tiers, une légère inclinaison (−4°) : appliqué dans les chapitres 1, 5 et 6.
+- **Le soleil :** un peu sur la droite de la voiture, à 30 à 35° de hauteur : validé, à confirmer sur un visuel.
+- **Pendant la recette,** deux choix restent à faire ensemble à l'écran : l'HDRI et les textures du décor.
 
 ## À vérifier dans l'éditeur
 
@@ -102,7 +102,7 @@ Chaque plan en liste entre 20 et 36. Les principaux :
 
 ## Prochaines étapes proposées
 
-1. **Vos réponses** aux deux questions ci-dessus.
+1. **La rédaction dans l'application,** à votre accord, pour relire les contenus et vérifier leur cohérence.
 2. **La recette du projet de base,** déroulée par le MCP Unreal. Elle comprend la validation à l'écran du plateau, du ciel et des textures. Les valeurs relevées seront reportées dans le découpage et dans les chapitres.
 3. **La relecture des textes,** puis le commit, à votre demande.
 4. **La production :** les scripts, les paquets, les captures et l'intégration dans l'application.

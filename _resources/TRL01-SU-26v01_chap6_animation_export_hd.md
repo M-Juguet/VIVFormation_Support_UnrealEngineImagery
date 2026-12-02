@@ -207,12 +207,12 @@ Votre séquence de présentation compte deux plans de 3 secondes :
 La tournette couvre toute la séquence : un demi-tour en 6 secondes. Au plan 1, la ConceptCar passe du trois quarts avant gauche au profil gauche, puis au trois quarts arrière gauche ; au plan 2, elle montre l'arrière, puis le trois quarts arrière droit et le profil droit. Cette section pose les deux caméras et monte les deux plans ; la section 3 les anime.
 
 ### Les caméras de la séquence
-Vos images fixes ont leurs caméras, composées ce matin. `CAM_Heros` cadre la voiture de près, sur un tiers de l'image, à focale longue : c'est une image composée pour rester fixe. Pendant le demi-tour, la voiture en sortirait. La séquence a donc ses propres caméras.
+Vos images fixes ont leurs caméras, composées ce matin. `CAM_Heros` cadre la voiture de près, sur un tiers de l'image, avec une légère inclinaison : c'est une image composée pour rester fixe. Pendant le demi-tour, la voiture en sortirait. La séquence a donc ses propres caméras.
 
 `CAM_Tournette` est fixe et garde la voiture entière pendant tout le mouvement. Elle suit les principes de composition du chapitre 5 :
 - **la place :** sur la diagonale avant gauche du plateau, là où le mur laisse le plus de recul : à la place de `CAM_Heros`, à 11,5 m de la voiture ;
 - **la hauteur :** 110 cm, plus haut que `CAM_Heros` : on voit tout le volume de la voiture, toit compris, pendant qu'elle tourne. La caméra reste presque de niveau : les verticales restent droites ;
-- **la focale :** 50 mm. À 11,5 m, le cadre couvre environ 8,3 m de large. En tournant, la voiture balaie un cercle d'environ 5 m : elle occupe au plus 61 % de la largeur, et garde de l'air de chaque côté pendant tout le demi-tour. À 70 mm, la focale de `CAM_Heros`, elle en occuperait 86 % : trop juste ;
+- **la focale :** 50 mm. À 11,5 m, le cadre couvre environ 8,3 m de large. En tournant, la voiture balaie un cercle d'environ 5 m : elle occupe au plus 61 % de la largeur, et garde de l'air de chaque côté pendant tout le demi-tour. À 70 mm, elle en occuperait 86 % : trop juste ;
 - **la place dans le cadre :** la voiture au centre, puisqu'elle tourne ; le sommet du mur près de la ligne des tiers du haut, le ciel au-dessus.
 Elle naît d'une copie de `CAM_Heros` : elle en garde le capteur 16:9 et l'exposition de plein jour, avec sa compensation à 0. Vous changez ensuite sa hauteur, son orientation, sa focale et sa mise au point, avec les gestes du chapitre 5.
 
@@ -229,7 +229,7 @@ Le sommet du mur dessine une ligne nette vers le tiers haut de l'image ; le ciel
 
 ### Recette · La caméra de la tournette
 - **1.** Dans l'Outliner, dupliquez `CAM_Heros` (`Ctrl + D`) et renommez la copie `CAM_Tournette`.
-- **2.** Dans le panneau *Details* de `CAM_Tournette` : *Location* (`813` ; `-813` ; `110`) cm, *Rotation* (`0` ; `-2` ; `135`) degrés. Elle reste à la place de `CAM_Heros`, plus haut, tournée vers le centre de la voiture.
+- **2.** Dans le panneau *Details* de `CAM_Tournette` : *Location* (`813` ; `-813` ; `110`) cm, *Rotation* (`0` ; `-2` ; `135`) degrés. Elle reste à la place de `CAM_Heros`, plus haut, tournée vers le centre de la voiture. La première valeur de la rotation, le *Roll*, passe à 0 : la copie perd l'inclinaison de `CAM_Heros`, qui ne convient pas à une tournette.
 - **3.** *Current Focal Length* : `50` mm. *Focus Method* : *Manual* ; *Manual Focus Distance* : `1150` cm, la distance de la voiture.
 - **4.** Pilotez `CAM_Tournette`, puis `G`. Sélectionnez la ConceptCar et tapez `20`, puis `70`, dans sa *Rotation* *Z* : ce sont les deux moments où sa diagonale s'étale le plus dans le cadre. Elle reste entière. Revenez à `0`, puis éjectez la caméra.
 Contrôle : la ConceptCar au centre, de l'air de chaque côté, quelle que soit sa rotation ; elle est revenue à 0°. Corrigé : `CAM_Tournette_Corrige`, dans `L_Plateau_Presentation_Corrige`.
@@ -851,9 +851,9 @@ Si vous avez fini, ces paliers ajoutent un livrable chacun. Ils servent aussi d'
 ### Recette · L'image héros dans le cyclo (palier ★★)
 Le cyclo du chapitre 4, `L_Studio`, est votre studio à éclairage artificiel : un fond continu, des Rect Lights et des spots IES. Le fond est moins profond que le plateau : la place de `CAM_Heros` montrerait le bord du cyclo. La caméra du palier se pose donc sur le signet 1 du studio, la vue héros que vous y avez réglée au chapitre 4.
 - **1.** Dans `L_Plateau`, sélectionnez `CAM_Heros`, puis `Ctrl + C`.
-- **2.** Ouvrez `L_Studio`, puis `Ctrl + V`. Renommez la copie `CAM_Studio` : elle garde le capteur et la focale de `CAM_Heros`, et sa compensation à 0 ; on lui donne l'exposition du studio à l'étape 5.
+- **2.** Ouvrez `L_Studio`, puis `Ctrl + V`. Renommez la copie `CAM_Studio` : elle garde le capteur et la focale de `CAM_Heros`, 50 mm, et sa compensation à 0 ; on lui donne l'exposition du studio à l'étape 5.
 - **3.** Appuyez sur `1` : la vue rejoint le signet héros du studio.
-- **4.** Dans l'Outliner, clic droit sur `CAM_Studio`, puis *Move Object to Camera* : la caméra prend la place de la vue.
+- **4.** Dans l'Outliner, clic droit sur `CAM_Studio`, puis *Move Object to Camera* : la caméra prend la place et l'orientation de la vue, sans inclinaison (*Roll* à 0).
 - **5.** Réglez son exposition sur celle du studio. `CAM_Heros` est réglée pour le plein jour du plateau ; le cyclo est éclairé pour l'appareil d'usine du chapitre 4, un EV100 d'environ 9,9. Gardez l'ouverture ; à f/8, passez *Shutter Speed (1/s)* à `60` et *ISO* à `400`, comme au chapitre 5.
 - **6.** Pilotez `CAM_Studio`, puis `G` : la ConceptCar entière, aucun bord du cyclo. Ajustez le cadre si besoin, puis éjectez la caméra.
 - **7.** *Cinematics > Add Level Sequence* : `LS_Fixe_Studio`, dans `/Game/TRL01/Cinematics/`, d'une image, avec `CAM_Studio` sur sa piste *Camera Cuts*.

@@ -102,7 +102,7 @@ La focale (*Current Focal Length*) règle l'angle de vue : une courte focale (24
 
 Sur le plateau, le plus grand recul se trouve sur les diagonales, vers les coins arrondis du mur : environ 11,5 m. C'est là que vous poserez l'image héros.
 
-Une caméra neuve prend la focale qui correspond au champ de la vue, souvent 10 à 20 mm : réglez-la aussitôt. Pour 70 mm, tapez `70`.
+Une caméra neuve prend la focale qui correspond au champ de la vue, souvent 10 à 20 mm : réglez-la aussitôt. Pour 50 mm, tapez `50`.
 
 ![Figure 5.6 : En haut, la ConceptCar à la même taille, à 24 mm de près, puis à 70 mm de loin : la calandre enfle à 24 mm, les proportions reviennent à 70 mm. En bas, du même endroit, à 50 puis à 70 mm : la perspective est identique, seul le cadre se resserre.](assets/images/placeholder_focal_length_comparison_unreal.jpg)
 
@@ -129,10 +129,10 @@ Dépliez *Filmback* : la liste des préréglages est en haut. Choisissez *16:9 D
 
 ### Recette · Focale, capteur et recul
 - **1.** Sélectionnez `CAM_Heros`. *Filmback* : *16:9 DSLR*.
-- **2.** *Current Focal Length* : 70 mm (tapez `70`).
+- **2.** *Current Focal Length* : 50 mm (tapez `50`).
 - **3.** Pilotez `CAM_Heros` et reculez le long de la diagonale avant gauche du plateau, jusqu'à environ 11,5 m de la voiture, sans sortir du mur. Elle est floue : c'est la mise au point à 1 km.
-- **4.** Sans bouger, essayez 50 mm, puis revenez à 70 mm : seul le cadre change.
-Contrôle : `CAM_Heros` est à 70 mm, sur la diagonale, et vous savez dire ce qui fait la perspective.
+- **4.** Sans bouger, essayez 70 mm, puis revenez à 50 mm : seul le cadre change.
+Contrôle : `CAM_Heros` est à 50 mm, sur la diagonale, et vous savez dire ce qui fait la perspective.
 
 ### La mise au point
 La rubrique *Focus Settings* règle la netteté :
@@ -149,7 +149,7 @@ imagePath: "assets/images/placeholder_focus_settings_panel_unreal.jpg"
 caption: "Figure 5.9 : La rubrique Focus Settings : Focus Method sur Manual, Manual Focus Distance et sa pipette, puis Draw Debug Focus Plane coché."
 title: "La rubrique Focus Settings"
 ---
-Vous pouvez aussi taper la distance avec son unité : `970cm`.
+Vous pouvez aussi taper la distance avec son unité : `980cm`.
 
 La pipette est plus sûre : elle mesure la distance exacte de la caméra à l'objet cliqué.
 ```
@@ -286,21 +286,23 @@ Les cadres de sécurité servent aux images qui seront recadrées ou habillées 
   - à hauteur de caisse, environ 72 cm, la mi-hauteur de la voiture : un profil pur, sans toit ni dessous de caisse ;
   - haute : une vue graphique, la voiture dessinée sur le sol.
 
-  Gardez la caméra horizontale : les verticales restent droites. Un léger basculement se fait avec intention.
+  Par défaut, gardez la caméra horizontale : les verticales restent droites.
+- **L'inclinaison.** La caméra peut tourner sur son axe de vue : c'est le Roll, *Rotation X* dans *Details*. Une inclinaison de quelques degrés dynamise l'image ; à 1 ou 2°, elle passe pour une erreur de niveau ; au-delà d'une dizaine de degrés, la voiture semble glisser et l'image tourne à l'effet de style.
 - **La focale et le recul.** Le recul flatte les proportions ; la focale cadre. Sur le plateau, le plus grand recul est sur les diagonales.
 - **La profondeur de champ.** La zone nette dit où regarder.
 - **La lumière.** Le soleil du ciel sculpte la carrosserie. Sur le plateau, il vient de l'avant de la voiture, un peu sur sa droite, à 30 à 35° de hauteur : la face avant et le capot au soleil, le flanc gauche dans une ombre douce lue par les reflets du ciel, un filet de lumière sur la ligne d'épaule.
 
 ### L'image héros : la présence
-`CAM_Heros` se pose sur la diagonale avant gauche du plateau, le plus grand recul : environ 11,5 m. La caméra est basse, à 55 cm : la voiture domine. À 70 mm, elle remplit environ les trois quarts du cadre.
-- Décalez-la vers la droite : son avant, tourné vers la gauche, s'ouvre sur l'espace libre.
-- Derrière elle, les deux pans du mur filent vers le coin opposé du carré, et leur sommet descend vers la voiture : ce sont vos lignes directrices.
-- Le ciel occupe le quart haut de l'image.
+`CAM_Heros` se pose sur la diagonale avant gauche du plateau, le plus grand recul : environ 11,5 m. La caméra est basse, à 55 cm : la voiture domine. À 50 mm, elle occupe environ la moitié de la largeur du cadre.
+- Posez-la sur le tiers droit : son avant, tourné vers la gauche, s'ouvre sur un bon tiers d'espace libre.
+- Derrière elle, les deux pans du mur filent vers le coin opposé du carré. Ce coin se cale sur le tiers droit, au-dessus du toit : ce sont vos lignes directrices.
+- Inclinez la caméra de 4°, *Rotation X* à `-4` : le pan droit du mur devient horizontal derrière l'arrière de la voiture, et le pan gauche monte vers son avant. La voiture semble prendre son élan vers l'espace libre.
+- Le ciel occupe le haut de l'image, plus large à droite.
 
-![Figure 5.16 : CAM_Heros composée, avec la grille des tiers de la vue cinématique. La ConceptCar, vue de bas, remplit les trois quarts du cadre, décalée à droite ; son avant s'ouvre sur l'air, à gauche ; les deux pans du mur convergent vers le coin situé derrière elle ; le ciel occupe le haut du cadre.](assets/images/placeholder_cam_heros_grid_thirds_unreal.jpg)
+![Figure 5.16 : CAM_Heros composée, avec la grille des tiers de la vue cinématique. La ConceptCar, vue de bas, est posée sur le tiers droit ; son avant s'ouvre sur l'air, à gauche. L'image est inclinée de 4° : le pan droit du mur est horizontal, le pan gauche monte vers l'avant de la voiture ; le coin du mur se cale sur le tiers droit, au-dessus du toit ; le ciel occupe le haut du cadre.](assets/images/placeholder_cam_heros_grid_thirds_unreal.jpg)
 
 > [!NOTE]
-> Pourquoi pas 85 mm ? Sur ce plateau, la voiture déborderait du cadre : il faudrait 14 à 15 m de recul, et le mur n'en offre que 11,5. La longue focale demande la place de son recul.
+> Pourquoi pas 85 mm ? Sur ce plateau, la voiture déborderait du cadre : il faudrait 14 à 15 m de recul, et le mur n'en offre que 11,5. La longue focale demande la place de son recul. À 70 mm, depuis la même place, la voiture remplit le cadre : le défi de cette section compare les deux images.
 
 ![Figure 5.17 : La même ConceptCar vue de trois hauteurs. À 55 cm, elle domine : la présence. À 72 cm, à hauteur de caisse, elle se lit comme un plan : la ligne. À 4 m, elle se dessine sur le sol : le graphisme.](assets/images/placeholder_camera_height_comparison_unreal.jpg)
 
@@ -320,8 +322,8 @@ La roue est lue d'abord ; le flou dit que la ligne continue.
 
 ### Recette · Composer CAM_Heros et CAM_Detail
 - **1.** Pilotez `CAM_Heros`. Menu de caméra de la vue, *Viewport Type*, *Cinematic Viewport*. Dans le menu des repères, *Grid (3x3)*.
-- **2.** Descendez la caméra à environ 55 cm, sur la diagonale avant gauche, à environ 11,5 m de la voiture. Pour une position exacte, tapez dans *Details* : *Location* `813cm`, `-813cm`, `55cm` ; *Rotation* `0`, `2`, `132.6`.
-- **3.** Composez : la voiture décalée à droite, de l'air devant elle, le sommet du mur dans le haut du cadre. Reprenez la mise au point sur la roue avant gauche.
+- **2.** Descendez la caméra à environ 55 cm, sur la diagonale avant gauche, à environ 11,5 m de la voiture. Pour une position exacte, tapez dans *Details* : *Location* `813cm`, `-813cm`, `55cm` ; *Rotation* `-4`, `1`, `128.5`.
+- **3.** Composez : la voiture sur le tiers droit, de l'air devant elle, le coin du mur au-dessus du toit. Vérifiez l'inclinaison : le pan droit du mur horizontal, le pan gauche qui monte vers l'avant. Reprenez la mise au point sur la roue avant gauche. Si vous avez fait le défi de la section 1, tapez les mêmes *Location* et *Rotation* à `CAM_Heros_Suivi`.
 - **4.** Pilotez `CAM_Detail`. Placez-la devant et à gauche de la roue avant gauche, à environ 45 cm du sol, en rasant le flanc. Position exacte : *Location* `718cm`, `-425cm`, `45cm` ; *Rotation* `0`, `-0.4`, `150`.
 - **5.** Composez : la roue sur un tiers bas, la ligne de flanc en diagonale. Reprenez la mise au point sur le centre de la jante.
 Contrôle : comparez avec les figures 5.16 et 5.18, et dites l'intention de chaque image. Corrigé : `CAM_Heros` et `CAM_Detail` du niveau `L_Plateau_Cameras_Corrige`.
@@ -334,7 +336,7 @@ Pour laisser de l'air devant la voiture, décalez la caméra vers l'avant de la 
 ### Consignes · CAM_Profil, par copie de CAM_Heros
 À vous, seul :
 - éjectez-vous ; sélectionnez `CAM_Heros`, `Ctrl + D`, puis `F2` : `CAM_Profil` ;
-- dans *Details*, *Transform* : *Location* X `100cm`, Y `-950cm`, Z `72cm` ; *Rotation* X `0`, Y `0`, Z `90` ;
+- dans *Details*, *Transform* : *Location* X `100cm`, Y `-950cm`, Z `72cm` ; *Rotation* X `0`, Y `0`, Z `90`. *Rotation X* à `0` annule l'inclinaison héritée de `CAM_Heros` : un profil pur reste horizontal ;
 - *Current Focal Length* : `40` ;
 - pilotez-la, en vue cinématique avec la grille : la voiture à droite, un tiers d'air devant elle, le sommet du mur au-dessus. Ne la tournez pas ;
 - refaites la mise au point avec la pipette, sur la portière avant gauche : environ 850 cm.
@@ -343,10 +345,10 @@ Contrôle : `CAM_Profil` montre un profil pur, la signature lisible sur la porti
 ![Figure 5.19 : CAM_Profil : le profil pur de la ConceptCar à 40 mm, à hauteur de caisse ; la voiture à droite, un tiers d'air devant elle ; le sommet du mur près du tiers supérieur ; la signature ÉDITION CONCEPT · TRL01 sur la portière.](assets/images/placeholder_cam_profil_view_unreal.jpg)
 
 > [!WARNING]
-> Pas de bouton de repères : la vue n'est pas en *Cinematic Viewport*, ou aucune caméra n'est pilotée. Une voiture au centre du cadre : laissez l'air devant elle. Une image héros prise à hauteur d'œil : la voiture paraît petite et plate ; descendez. Un profil qui fuit : la caméra n'est pas horizontale, ou elle a été tournée au lieu d'être décalée. Le dos du mur dans le cadre : la caméra est sortie du carré.
+> Pas de bouton de repères : la vue n'est pas en *Cinematic Viewport*, ou aucune caméra n'est pilotée. Une voiture au centre du cadre : laissez l'air devant elle. Une image héros prise à hauteur d'œil : la voiture paraît petite et plate ; descendez. Un profil qui fuit : la caméra n'est pas horizontale, ou elle a été tournée au lieu d'être décalée. Une image qui penche sans raison : *Rotation X* n'est pas à 0, ou l'inclinaison est trop faible pour paraître voulue. Le dos du mur dans le cadre : la caméra est sortie du carré.
 
 > [!CAUTION]
-> **Défi ★ · La même place, deux images.** Copiez `CAM_Heros`, passez la copie à 50 mm sans la bouger, et recomposez-la : la voiture plus petite, sur le tiers droit, beaucoup d'air devant elle. Comparez avec `CAM_Heros` : la perspective est identique, seule la composition change. Laquelle préférez-vous, et pourquoi ?
+> **Défi ★ · La même place, deux images.** Copiez `CAM_Heros`, passez la copie à 70 mm sans la déplacer, et recadrez-la en la tournant vers la voiture, *Rotation Z* vers `132.6` : la voiture remplit le cadre. Comparez avec `CAM_Heros` : la perspective est identique, seule la composition change. Laquelle préférez-vous, et pourquoi ?
 
 ```quiz
 question: "Votre ConceptCar regarde vers la gauche du cadre. Où laissez-vous le plus d'air ?"
@@ -385,7 +387,7 @@ correctIndices:
   - 1
   - 2
   - 3
-explanation: "La copie emporte tous les réglages, capteur compris. La position, la focale et la mise au point changent avec le point de vue, et le nom doit dire ce que montre la caméra."
+explanation: "La copie emporte tous les réglages, capteur et inclinaison compris. La position, l'orientation (Rotation X remise à 0), la focale et la mise au point changent avec le point de vue, et le nom doit dire ce que montre la caméra."
 ```
 
 ## 3. Exposition : ISO, vitesse, ouverture
@@ -479,7 +481,7 @@ Une exposition juste n'est pas toujours la même. Une image un demi-cran plus cl
 - **1.** Pilotez `CAM_Heros` : à f/8, l'image est sombre.
 - **2.** Rubrique *Post Process*, *Lens > Exposure* : cochez *Exposure Compensation*, tapez `0`. L'image devient très claire : c'est normal.
 - **3.** *Lens > Camera* : cochez *Shutter Speed (1/s)*, `250` ; cochez *ISO*, `100`. La luminosité revient.
-- **4.** Faites de même pour `CAM_Profil` : compensation `0`, 1/250 s, ISO 100.
+- **4.** Faites de même pour `CAM_Profil`, et pour `CAM_Heros_Suivi` si vous l'avez : compensation `0`, 1/250 s, ISO 100.
 - **5.** `CAM_Detail`, à f/2,8 : compensation `0`, *Shutter Speed (1/s)* `2000`, *ISO* `100`.
 - **6.** Sur `CAM_Detail`, essayez f/5,6 à 1/500 s, puis f/8 à 1/250 s : même lumière, zone nette plus longue. Revenez à f/2,8 à 1/2000 s.
 Contrôle : pilotées, les trois caméras ont la luminosité de la vue de travail. Corrigé : la rubrique *Post Process* des caméras de `L_Plateau_Cameras_Corrige`.
@@ -860,7 +862,7 @@ Chaque niveau a son `PPV_Global` étalonné.
 - **Socle.** `CAM_Situation` créée, composée, nette et exposée ; le volume étalonné ; *File > Save All*.
 - **★** `CAM_Dessus`, la vue graphique : dans `L_Plateau`, depuis le signet dessus, à environ 22 m au-dessus de la voiture, tournée vers le sol, en 1:1 (24 × 24 mm) à 24 mm, compensation 0, f/8, 1/250 s, ISO 100. La voiture, au centre, s'inscrit dans le carré du mur, et son ombre dit d'où vient le soleil.
 - **★** `CAM_Arriere`, le contre-jour : sur la diagonale arrière gauche du plateau, à 70 mm, caméra basse ; le soleil derrière la voiture dessine ses contours ; ouvrez d'un cran (1/125 s).
-- **★** `CAM_Situation_Soleil`, au parc, depuis le signet 2, face au soleil bas. Ou `CAM_Heros_Cinema`, une copie de `CAM_Heros` recadrée en 2,39:1 dans *Crop Settings*, comme les images d'origine du formateur.
+- **★** `CAM_Situation_Soleil`, au parc, depuis le signet 2, face au soleil bas. Ou `CAM_Heros_Cinema`, une copie de `CAM_Heros` recadrée en 2,39:1 dans *Crop Settings*, comme les images d'origine du formateur. Elle garde la focale et l'inclinaison ; relevez-la d'un degré, *Rotation Y* à `2`, pour garder du ciel au-dessus du pan gauche du mur.
 - **★★** Les défis des sections.
 Contrôle : par deux, pilotez la `CAM_Situation` de votre voisin et vérifiez son nom, son format, sa netteté, son exposition et l'intention de sa composition. Si vous êtes seul, faites la même vérification sur la vôtre, puis comparez-la à la figure 5.46. Corrigé : `CAM_Situation` et le `PPV_Global` du niveau `L_Exterieur_Cameras_Corrige`.
 
@@ -905,7 +907,7 @@ correctIndices:
   - 2
   - 3
   - 4
-explanation: "Le nom, le format, la netteté, l'exposition et une intention lisible font une image prête à calculer. La focale se choisit image par image : 70 mm pour l'image héros, 100 mm pour le détail, 40 mm pour le profil, 35 mm pour la situation."
+explanation: "Le nom, le format, la netteté, l'exposition et une intention lisible font une image prête à calculer. La focale se choisit image par image : 50 mm pour l'image héros, 100 mm pour le détail, 40 mm pour le profil, 35 mm pour la situation."
 ```
 
 ## 8. Mise en situation : les caméras sur la Yaris

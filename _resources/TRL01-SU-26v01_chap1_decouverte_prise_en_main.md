@@ -995,7 +995,7 @@ Toutes les positions se tapent avec leur unité dans *Location*. Les échelles s
 5. Montez la ConceptCar de 10 cm : elle se pose sur le podium.
 6. Attachez dans l'Outliner le podium et la ConceptCar à `Tournette`.
 7. Réglez la *Rotation* Z de `Tournette` à `45` : la voiture et le podium tournent ensemble, sans que la voiture glisse. Revenez à 0.
-8. Enregistrez quatre signets, aux places que le chapitre 5 donnera à ses caméras : `Ctrl + 1` pour la vue héros, depuis la diagonale avant gauche du plateau, à environ 11,5 m de la voiture, l'œil à 55 cm du sol ; `Ctrl + 2` pour le profil, face au flanc gauche, à environ 9,5 m, à hauteur de caisse ; `Ctrl + 3` pour le détail, devant la voiture à gauche, à environ 6,5 m de la roue avant gauche, l'œil à 45 cm du sol ; `Ctrl + 4` pour la vue de dessus, au zénith, à environ 22 m. Un signet n'a pas de focale : la vue de travail ne montre pas exactement le cadre de la future image, et le chapitre 5 posera une vraie caméra à cette place.
+8. Enregistrez quatre signets, aux places que le chapitre 5 donnera à ses caméras : `Ctrl + 1` pour la vue héros, depuis la diagonale avant gauche du plateau, à environ 11,5 m de la voiture, l'œil à 55 cm du sol ; `Ctrl + 2` pour le profil, face au flanc gauche, à environ 9,5 m, à hauteur de caisse ; `Ctrl + 3` pour le détail, devant la voiture à gauche, à environ 6,5 m de la roue avant gauche, l'œil à 45 cm du sol ; `Ctrl + 4` pour la vue de dessus, au zénith, à environ 22 m. Un signet n'a pas de focale : la vue de travail ne montre pas exactement le cadre de la future image, et le chapitre 5 posera une vraie caméra à cette place, légèrement inclinée pour la vue héros.
 9. Enregistrez avec `Ctrl + S`.
 
 > [!TIP]

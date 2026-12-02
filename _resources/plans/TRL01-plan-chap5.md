@@ -17,7 +17,7 @@ Ce plan suit le découpage `TRL01-decoupage-formation.md`, version 3.1, ses fron
   - le mur est un carré fermé à coins arrondis, et les diagonales offrent le plus grand recul ;
   - le ciel est `ostrich_road_4k` ;
   - l'exposition est de plein jour : `PPV_Global` vers −4, EV100 effectif vers 14.
-- **Les caméras sont des images composées,** chacune avec son intention : `CAM_Heros` (70 mm, depuis la diagonale avant gauche, caméra basse), `CAM_Detail` (la roue avant et la ligne de flanc), `CAM_Profil` (un profil pur à hauteur de caisse), `CAM_Situation`. Les positions de la v3 (50 et 60 mm, voiture tournée de 90°) sont abandonnées.
+- **Les caméras sont des images composées,** chacune avec son intention : `CAM_Heros` (50 mm, depuis la diagonale avant gauche, caméra basse, la voiture sur le tiers droit, la caméra inclinée de 4° : décision du formateur du 3 décembre), `CAM_Detail` (la roue avant et la ligne de flanc), `CAM_Profil` (un profil pur à hauteur de caisse), `CAM_Situation`. Les positions de la v3 (50 et 60 mm, voiture tournée de 90°) sont abandonnées.
 - **`CAM_Plongee` devient `CAM_Dessus`,** une vue zénithale carrée : la voiture inscrite dans le carré du mur.
 - **Les caméras s'exposent comme de vrais appareils en plein jour :** *Exposure Compensation* à 0 dans leur rubrique *Post Process*, puis f/8, 1/250 s, ISO 100 (EV 14).
 - **Les images fixes ne dépendent plus de la tournette :** `CAM_Tournette` et `CAM_Travelling` sont au chapitre 6.
@@ -47,7 +47,7 @@ Ce plan suit le découpage `TRL01-decoupage-formation.md`, version 3.1, ses fron
 
 | Caméra | Niveau | Format | Focale | L'intention |
 |---|---|---|---|---|
-| `CAM_Heros` | `L_Plateau` | 16:9 | 70 mm | L'image héros : un trois quarts avant gauche, caméra basse, depuis la diagonale du plateau. La voiture remplit le cadre, l'avant ouvert sur l'espace libre ; les deux pans du mur filent vers elle |
+| `CAM_Heros` | `L_Plateau` | 16:9 | 50 mm | L'image héros : un trois quarts avant gauche, caméra basse, depuis la diagonale du plateau. La voiture sur le tiers droit, l'avant ouvert sur l'espace libre ; les deux pans du mur filent vers elle ; une inclinaison de 4° fait monter le pan gauche vers l'avant |
 | `CAM_Detail` | `L_Plateau` | 1:1 | 100 mm | Un détail qui raconte le dessin : la roue avant gauche au premier plan, nette, et la ligne de flanc qui file vers l'arrière, dans le flou |
 | `CAM_Profil` | `L_Plateau` | 16:9 | 40 mm | Un profil pur, à hauteur de caisse, avec beaucoup d'air devant la voiture ; le sommet du mur comme ligne d'horizon |
 | `CAM_Situation` | `L_Exterieur` | 16:9 | 35 mm | La voiture dans son décor de parc, composée avec la bordure et les arbres, depuis le signet 1 du chapitre 4 |
@@ -228,9 +228,9 @@ Sur 3 h 15 de contenu : 59 minutes de démonstration, 90 minutes de pratique gui
 3. *Filmback* : la liste des préréglages, puis *16:9 DSLR*.
 
 *Ils font :*
-1. `CAM_Heros` : *Filmback* sur *16:9 DSLR*, *Current Focal Length* à `70`.
+1. `CAM_Heros` : *Filmback* sur *16:9 DSLR*, *Current Focal Length* à `50`.
 2. Piloter, reculer le long de la diagonale avant gauche jusqu'à environ 11,5 m, sans sortir du mur. La voiture est floue : c'est la mise au point à 1 km.
-3. Sans bouger, essayer 50 mm, puis revenir à 70 mm : constater que seul le cadre change.
+3. Sans bouger, essayer 70 mm, puis revenir à 50 mm : constater que seul le cadre change.
 
 **Cycle 3 · Mise au point et profondeur de champ (0:34, démo 6 min + guidé 6 min)**
 
@@ -245,7 +245,7 @@ Sur 3 h 15 de contenu : 59 minutes de démonstration, 90 minutes de pratique gui
 
 **Points de contrôle**
 - L'Outliner montre `CAM_Heros` et `CAM_Detail`, sans `.1`.
-- `CAM_Heros` : 70 mm, *16:9 DSLR*, f/8, nette. `CAM_Detail` : 100 mm, 24 × 24 mm, f/2,8.
+- `CAM_Heros` : 50 mm, *16:9 DSLR*, f/8, nette. `CAM_Detail` : 100 mm, 24 × 24 mm, f/2,8.
 
 **Points d'observation**
 - Une caméra qui saute à chaque mouvement de souris : elle est pilotée. Éjecter dès que le cadrage est bon.
@@ -282,7 +282,8 @@ Sur 3 h 15 de contenu : 59 minutes de démonstration, 90 minutes de pratique gui
   - basse (40 à 60 cm) : la voiture domine, elle a de la présence ;
   - à hauteur de caisse (70 à 75 cm, mi-hauteur de la voiture) : un profil pur, sans toit ni dessous de caisse, comme un plan ;
   - haute : une vue graphique, la voiture dessinée sur le sol.
-  On garde la caméra horizontale pour que les verticales restent droites ; un léger basculement se fait avec intention.
+  Par défaut, on garde la caméra horizontale pour que les verticales restent droites.
+- **L'inclinaison** (le Roll, *Rotation X* dans *Details*), demandée par le formateur pour l'image héros. Une phrase à enseigner : une inclinaison de quelques degrés dynamise l'image ; à 1 ou 2°, elle passe pour une erreur de niveau ; au-delà d'une dizaine de degrés, la voiture semble glisser et l'image tourne à l'effet de style. Dans `CAM_Heros`, −4° rend horizontal le pan droit du mur et fait monter le pan gauche vers l'avant de la voiture, à environ 8° : la voiture semble prendre son élan vers l'espace libre.
 - **La focale et le recul** (section 1). Le recul tasse et flatte ; la focale cadre. Sur le plateau, le plus grand recul est sur les diagonales.
 - **La profondeur de champ comme outil de lecture.** La zone nette dit où regarder : nette sur la roue, floue sur le reste, l'image parle de la roue.
 - **La lumière.** Le soleil de l'HDRI sculpte la carrosserie. Pour l'image héros, la recette le tourne devant la voiture, un peu sur sa droite, à 30 à 35° de hauteur (à recaler) : la face avant et le capot au soleil, le flanc dans une ombre douce lue par les reflets du ciel, un filet de lumière sur la ligne d'épaule.
@@ -291,7 +292,7 @@ Sur 3 h 15 de contenu : 59 minutes de démonstration, 90 minutes de pratique gui
 
 | Caméra | L'intention | Position, visée, hauteur | Focale | Les règles appliquées |
 |---|---|---|---|---|
-| `CAM_Heros` | La présence : la voiture qui domine, en trois quarts avant | Sur la diagonale avant gauche, à environ 11,5 m : (813 ; −813 ; 55) cm, visée (40 ; 28 ; 94), rotation (0 ; +2 ; 132,6) | 70 mm | Caméra basse ; la voiture remplit environ les trois quarts du cadre, décalée à droite, l'avant ouvert sur l'espace libre à gauche ; les deux pans du mur filent vers le coin situé derrière la voiture, leur sommet descend vers elle ; le ciel au quart haut ; f/8, toute la voiture nette |
+| `CAM_Heros` | La présence : la voiture qui domine, en trois quarts avant | Sur la diagonale avant gauche, à environ 11,5 m : (813 ; −813 ; 55) cm, visée (191 ; −31 ; 72), rotation (−4 ; 1 ; 128,5) | 50 mm | Caméra basse ; la voiture sur le tiers droit, environ la moitié de la largeur du cadre, l'avant ouvert sur un bon tiers d'espace libre à gauche ; le coin du mur, derrière la voiture, calé sur le tiers droit au-dessus du toit ; le Roll de −4° rend horizontal le pan droit du mur et fait monter le pan gauche vers l'avant ; le ciel en haut, plus large à droite ; f/8, toute la voiture nette |
 | `CAM_Detail` | Le dessin : la roue et la ligne de flanc qui part d'elle | Devant et à gauche de la roue avant gauche, à environ 6,5 m d'elle, en rasant le flanc : (718 ; −425 ; 45) cm, visée (155 ; −100 ; 40), rotation (0 ; −0,4 ; 150) | 100 mm, 1:1 | La roue sur l'intersection basse gauche des tiers ; la ligne de flanc en diagonale vers le coin opposé ; f/2,8, environ 50 cm nets autour de la roue, le flanc qui file dans le flou |
 | `CAM_Profil` | La ligne : un profil pur, comme un plan | Face au flanc gauche, contre le mur : (100 ; −950 ; 72) cm, rotation (0 ; 0 ; 90), horizontale | 40 mm | Hauteur de caisse ; la caméra décalée de 90 cm vers l'avant, sans être tournée, pour faire glisser la voiture à droite et laisser un tiers d'air devant elle ; le sommet du mur, ligne horizontale, près du tiers supérieur ; f/8 |
 
@@ -303,7 +304,7 @@ Pour `CAM_Profil`, le mur limite le recul à environ 8,5 m du flanc : 40 mm y ca
 3. `CAM_Heros` composée en direct : la hauteur à 55 cm, la voiture décalée à droite, l'air devant, les pans du mur qui filent vers elle, le ciel en haut. Puis la même voiture à 1,6 m de haut : « Laquelle a de la présence ? »
 
 **Ils font (14 min)**
-1. `CAM_Heros` : piloter, passer en vue cinématique, *Grid (3x3)*. Descendre à environ 55 cm (ou taper *Location* `813cm`, `-813cm`, `55cm` et *Rotation* `0`, `2`, `132.6`). Composer : la voiture à droite, l'air devant, le sommet du mur dans le haut du cadre. Reprendre la mise au point sur la roue avant gauche.
+1. `CAM_Heros` : piloter, passer en vue cinématique, *Grid (3x3)*. Descendre à environ 55 cm (ou taper *Location* `813cm`, `-813cm`, `55cm` et *Rotation* `-4`, `1`, `128.5`). Composer : la voiture sur le tiers droit, l'air devant, le coin du mur au-dessus du toit ; vérifier l'inclinaison (pan droit horizontal, pan gauche qui monte vers l'avant). Reprendre la mise au point sur la roue avant gauche. Ceux qui ont `CAM_Heros_Suivi` lui tapent les mêmes *Location* et *Rotation*.
 2. `CAM_Detail` : piloter, se placer devant et à gauche de la roue avant, à environ 45 cm du sol, en rasant le flanc (ou taper *Location* `718cm`, `-425cm`, `45cm`, *Rotation* `0`, `-0.4`, `150`). Composer : la roue sur un tiers bas, la ligne de flanc en diagonale. Reprendre la mise au point sur le centre de la jante.
 3. Comparer à la figure 5.16 et à la figure 5.18.
 
@@ -331,7 +332,7 @@ Pour `CAM_Profil`, le mur limite le recul à environ 8,5 m du flanc : 40 mm y ca
 2. « Pour un profil pur, sans voir ni le toit ni le dessous de caisse, à quelle hauteur placez-vous la caméra ? » Réponse : à hauteur de caisse, environ la mi-hauteur de la voiture. Leurres : au ras du sol ; à hauteur d'œil ; au-dessus du toit.
 3. « Vous dupliquez `CAM_Heros` pour créer `CAM_Profil`. Que réglez-vous de nouveau ? » Plusieurs bonnes réponses : la position et l'orientation, la focale, la mise au point, le nom. Leurre : l'ouverture, qui peut rester à f/8.
 
-**Défi (★) :** la même place, deux images. Copier `CAM_Heros`, passer la copie à 50 mm sans la bouger, et la recomposer : la voiture plus petite, sur le tiers droit, beaucoup d'air devant. Comparer avec `CAM_Heros` : la perspective est identique, seule la composition change.
+**Défi (★) :** la même place, deux images. Copier `CAM_Heros`, passer la copie à 70 mm sans la déplacer, et la recadrer en la tournant vers la voiture (*Rotation Z* vers 132,6) : la voiture remplit le cadre. C'était l'image héros de la première v3.1 ; elle reste en défi, sans nom imposé. Comparer avec `CAM_Heros` : la perspective est identique, seule la composition change.
 
 ### Section 3 · Exposition : ISO, vitesse, ouverture (`ch5_sec3_title`) · 1:16 (25 min)
 
@@ -360,7 +361,7 @@ Pour `CAM_Profil`, le mur limite le recul à environ 8,5 m du flanc : 40 mm y ca
 
 **Ils font (13 min)**
 1. `CAM_Heros` : *Post Process*, *Lens > Exposure* : *Exposure Compensation* coché, `0` ; *Lens > Camera* : *Shutter Speed (1/s)* `250`, *ISO* `100`. Comparer avec la vue libre : même luminosité.
-2. `CAM_Profil` : la même chose (f/8, 1/250 s, ISO 100).
+2. `CAM_Profil`, et `CAM_Heros_Suivi` pour ceux qui l'ont : la même chose (f/8, 1/250 s, ISO 100).
 3. `CAM_Detail` (f/2,8) : *Exposure Compensation* `0`, *Shutter Speed (1/s)* `2000`, *ISO* `100`.
 4. Équivalences sur `CAM_Detail` : f/5,6 à 1/500 s, puis f/8 à 1/250 s : même lumière, zone nette qui s'allonge. Revenir à f/2,8 à 1/2000 s.
 
@@ -586,7 +587,7 @@ Le cadre se transpose à d'autres secteurs : l'image héros, le détail et le pr
 
 | Caméra | Niveau | Format | Contenu | Réglages de départ du corrigé |
 |---|---|---|---|---|
-| `CAM_Heros` | `L_Plateau` | 16:9, *16:9 DSLR* | Trois quarts avant gauche bas, depuis la diagonale ; la voiture décalée à droite, l'air devant ; les pans du mur qui filent vers elle | 70 mm ; compensation 0, f/8, 1/250 s, ISO 100 ; mise au point sur la roue avant gauche |
+| `CAM_Heros` | `L_Plateau` | 16:9, *16:9 DSLR* | Trois quarts avant gauche bas, depuis la diagonale ; la voiture sur le tiers droit, l'air devant ; les pans du mur qui filent vers elle ; inclinée de 4° | 50 mm, Roll −4° ; compensation 0, f/8, 1/250 s, ISO 100 ; mise au point sur la roue avant gauche |
 | `CAM_Detail` | `L_Plateau` | 1:1, 24 × 24 mm | La roue avant gauche nette, la ligne de flanc qui file dans le flou | 100 mm ; compensation 0, f/2,8, 1/2000 s, ISO 100 ; mise au point sur le centre de la jante |
 | `CAM_Profil` | `L_Plateau` | 16:9 | Profil gauche pur, à hauteur de caisse, un tiers d'air devant | 40 mm ; compensation 0, f/8, 1/250 s, ISO 100 ; mise au point sur la portière avant gauche |
 | `CAM_Situation` | `L_Exterieur` | 16:9 | La voiture au bord du parc, depuis la chaussée, composée avec la bordure et les arbres | 35 mm ; compensation 0, f/5,6, 1/250 s, ISO 100 ; mise au point sur la roue avant gauche |
@@ -599,7 +600,7 @@ Ils ne réinvestissent que des notions du matin, et servent aussi d'exercices co
   - `CAM_Dessus`, la vue graphique : depuis le signet dessus, en 1:1, à 24 mm, à environ 22 m au-dessus de la voiture, caméra tournée vers le sol. La voiture, au centre, est inscrite dans le carré du mur ; son ombre dit la direction du soleil ;
   - `CAM_Arriere`, le trois quarts arrière gauche en contre-jour : sur la diagonale arrière gauche, à 70 mm, caméra basse ; le soleil derrière la voiture dessine ses contours ; on ouvre d'un cran (1/125 s) ;
   - `CAM_Situation_Soleil`, au parc, depuis le signet 2 du chapitre 4, en contre-jour ;
-  - `CAM_Heros_Cinema`, une copie de `CAM_Heros` recadrée en 2,39:1 par *Crop Settings*, comme les images d'origine du formateur ; hors livrables ;
+  - `CAM_Heros_Cinema`, une copie de `CAM_Heros` recadrée en 2,39:1 par *Crop Settings*, comme les images d'origine du formateur ; hors livrables. Elle hérite de la focale (50 mm) et du Roll (−4°) ; on la relève d'un degré (*Rotation Y* à 2) pour garder du ciel au-dessus du pan gauche du mur dans le format large ;
   - `T_LUT_Froid` dosée sur l'extérieur.
 - **★★ :** les défis des sections : mise au point par suivi, la même place à deux focales, la vue comme posemètre, étalonnage propre à une caméra, LUT personnelle.
 
@@ -661,22 +662,22 @@ Des fichiers à importer et des paquets de secours, deux par chapitre, un par fi
 
 | Caméra | L'intention | Position (cm) | Rotation (X ; Y ; Z) | Capteur, focale | Mise au point | Exposition (compensation 0 dans la caméra) |
 |---|---|---|---|---|---|---|
-| `CAM_Heros` | La présence | (813 ; −813 ; 55) : diagonale avant gauche, 11,5 m, caméra basse | (0 ; 2 ; 132,6), visée (40 ; 28 ; 94) | *16:9 DSLR*, 70 mm | Roue avant gauche, environ 970 cm | f/8, 1/250 s, ISO 100 |
+| `CAM_Heros` | La présence | (813 ; −813 ; 55) : diagonale avant gauche, 11,5 m, caméra basse | (−4 ; 1 ; 128,5), visée (191 ; −31 ; 72) | *16:9 DSLR*, 50 mm | Roue avant gauche, environ 980 cm | f/8, 1/250 s, ISO 100 |
 | `CAM_Detail` | Le dessin | (718 ; −425 ; 45) : devant et à gauche de la roue avant gauche, à 6,5 m, en rasant le flanc | (0 ; −0,4 ; 150), visée (155 ; −100 ; 40) | 24 × 24 mm, 100 mm | Centre de la jante, environ 650 cm | f/2,8, 1/2000 s, ISO 100 |
 | `CAM_Profil` | La ligne | (100 ; −950 ; 72) : face au flanc gauche, contre le mur, hauteur de caisse | (0 ; 0 ; 90) | *16:9 DSLR*, 40 mm | Portière avant gauche, environ 850 cm | f/8, 1/250 s, ISO 100 |
 | `CAM_Situation` | L'usage | Le signet 1 du chapitre 4 : côté chaussée, 160 cm, 8 à 9 m, vers le parc | Celle du signet | *16:9 DSLR*, 35 mm | Roue avant gauche | f/5,6, 1/250 s, ISO 100 |
 | `CAM_Dessus` (★) | Le graphisme | (12 ; 0 ; 2200) : à la verticale de la voiture | (0 ; −90 ; 90) | 24 × 24 mm, 24 mm | Sur le toit, environ 2 050 cm | f/8, 1/250 s, ISO 100 |
 | `CAM_Arriere` (★) | Le contre-jour | (−813 ; −813 ; 60) : diagonale arrière gauche, 11,5 m | (0 ; 0,5 ; 44,6), visée (12 ; 0 ; 70) | *16:9 DSLR*, 70 mm | Roue arrière gauche | f/8, 1/125 s, ISO 100 (+1 cran) |
 | `CAM_Situation_Soleil` (★) | Le contre-jour au parc | Le signet 2 du chapitre 4, 60 cm | Celle du signet | *16:9 DSLR*, 35 mm | Sur la voiture | f/8, 1/250 s, ISO 100, puis ajusté |
-| `CAM_Heros_Cinema` (★) | Le format cinéma | Celle de `CAM_Heros` | Celle de `CAM_Heros` | *Crop Settings* 2,39:1 | Comme `CAM_Heros` | Comme `CAM_Heros` |
-| `CAM_Heros_Suivi` (défi) | — | Copie de `CAM_Heros` | — | — | *Tracking* sur `ConceptCar`, *Relative Offset* (155 ; −87 ; 38) | Comme `CAM_Heros` |
+| `CAM_Heros_Cinema` (★) | Le format cinéma | Celle de `CAM_Heros` | (−4 ; 2 ; 128,5) : relevée d'un degré | *16:9 DSLR*, 50 mm, *Crop Settings* 2,39:1 | Comme `CAM_Heros` | Comme `CAM_Heros` |
+| `CAM_Heros_Suivi` (défi) | — | Celle de `CAM_Heros` | Celle de `CAM_Heros` (−4 ; 1 ; 128,5) | *16:9 DSLR*, 50 mm | *Tracking* sur `ConceptCar`, *Relative Offset* (155 ; −87 ; 38) | Comme `CAM_Heros` |
 
 **Les zones nettes théoriques** (cercle de confusion de 0,02 mm, environ un pixel en 1080 p ; hyperfocale) :
 
 | Caméra | Réglage | Mise au point | Zone nette |
 |---|---|---|---|
-| `CAM_Heros` | 70 mm, f/8 | 970 cm | de 7,4 à 14,2 m : toute la partie visible de la voiture (9,2 à 12,4 m) |
-| `CAM_Heros` | 70 mm, f/2,8 | 970 cm | de 8,7 à 10,9 m : l'arrière s'adoucit |
+| `CAM_Heros` | 50 mm, f/8 | 980 cm | de 6,0 à 26 m : toute la partie visible de la voiture (9,2 à 13,5 m) et le coin du mur (24 m) |
+| `CAM_Heros` | 50 mm, f/2,8 | 980 cm | de 8,0 à 12,5 m : l'arrière et le mur s'adoucissent |
 | `CAM_Detail` | 100 mm, f/2,8 | 650 cm | de 6,27 à 6,75 m : la roue nette, le flanc qui file dans le flou |
 | `CAM_Detail` | 100 mm, f/8 | 650 cm | de 5,9 à 7,3 m |
 | `CAM_Profil` | 40 mm, f/8 | 850 cm | de 4,6 à 57 m : tout est net, mur compris |
@@ -732,7 +733,7 @@ Une capture par menu, bouton ou panneau cité, numérotée « Figure 5.N ». Cô
 | 5.13 | `placeholder_ch5_plan_plateau_cameras_schema_unreal.jpg` | Schéma vu de dessus : le carré du mur à coins arrondis, ses diagonales, la voiture (avant vers +X), les axes de `CAM_Heros`, `CAM_Detail`, `CAM_Profil`, `CAM_Dessus`, `CAM_Arriere`, et la direction du soleil | Pleine largeur |
 | 5.14 | `placeholder_viewport_type_cinematic_menu_unreal.jpg` | Le menu de caméra de la vue, rubrique *Viewport Type* : *Default Viewport*, *Cinematic Viewport* | Côte à côte |
 | 5.15 | `placeholder_cinematic_composition_overlays_unreal.jpg` | Le menu des repères de la vue cinématique : *Composition Overlays* (*Grid (3x3)*, *Grid (2x2)*, *Crosshair*, *Rabatment*), *Frames* (*Action Safe*, *Title Safe*, *Custom Safe*, *Letterbox Mask*), la teinte | Côte à côte |
-| 5.16 | `placeholder_cam_heros_grid_thirds_unreal.jpg` | `CAM_Heros` composée, avec la grille des tiers : la voiture décalée à droite, l'air devant, les deux pans du mur qui filent vers le coin derrière elle, le ciel en haut | Pleine largeur |
+| 5.16 | `placeholder_cam_heros_grid_thirds_unreal.jpg` | `CAM_Heros` composée, avec la grille des tiers : la voiture sur le tiers droit, l'air devant ; l'image inclinée de 4°, le pan droit du mur horizontal, le pan gauche qui monte vers l'avant ; le coin du mur sur le tiers droit, au-dessus du toit ; le ciel en haut | Pleine largeur |
 | 5.17 | `placeholder_camera_height_comparison_unreal.jpg` | La même voiture vue de 55 cm, de 72 cm (hauteur de caisse) et de 4 m : la présence, la ligne, le graphisme | Pleine largeur |
 | 5.18 | `placeholder_cam_detail_flank_line_unreal.jpg` | `CAM_Detail` composée : la roue avant gauche nette sur un tiers bas, la ligne de flanc en diagonale, floue vers l'arrière | Côte à côte |
 | 5.19 | `placeholder_cam_profil_view_unreal.jpg` | `CAM_Profil` : le profil pur à 40 mm, la voiture à droite, un tiers d'air devant, le sommet du mur près du tiers supérieur, la signature lisible | Pleine largeur |
@@ -901,7 +902,13 @@ Vérifiés dans l'installation `C:\Program Files\Epic Games\UE_5.8`, version 5.8
 Sans compensation à 0 dans la caméra, les réglages du plein jour se cumulent avec le −4 du volume : l'image serait quatre crans trop sombre.
 
 **2. Les compositions.** Calcul par projection des coins de la ConceptCar (boîte de 438,6 × 204,9 × 148 cm), voiture à l'origine sans rotation. Positions en fraction de la demi-largeur du cadre (−1 à +1) :
-- `CAM_Heros`, 70 mm, (813 ; −813 ; 55), visée (40 ; 28 ; 94) : la voiture de −0,70 à +0,87 en largeur (l'air devant, à gauche, vaut environ 15 % du cadre ; derrière, 6 %), de −0,65 à +0,46 en hauteur. Le coin du mur opposé, derrière la voiture, est vers +0,16 ; le sommet du mur y est à +0,48 et remonte vers les bords (+0,57 à +0,59) : les deux pans convergent vers la voiture. À 85 mm, la voiture déborderait (de −1,21 à +0,78, voiture centrée sur sa roue) : il faudrait 14 à 15 m de recul ;
+- `CAM_Heros`, 50 mm, (813 ; −813 ; 55), rotation (−4 ; 1 ; 128,5), visée (191 ; −31 ; 72). Mur modélisé avec des coins de 4 m de rayon (face intérieure à 12,5 m sur la diagonale) ; la caméra est à environ 1 m du coin arrière.
+  - La voiture (boîte englobante) va de −0,31 à +0,84 en largeur : son centre est à +0,27, près du tiers droit (+0,33). L'air devant, à gauche, vaut environ 35 % du cadre, et 8 % derrière. En hauteur, elle va de −0,42 à +0,41 : son pied est sur le tiers bas.
+  - Le coin du mur opposé, derrière la voiture, est en (+0,33 ; +0,38), sur le tiers droit. Le toit passe sous lui d'environ 4 % de la hauteur de l'image : à surveiller, une tangente gênerait. Si le toit touche le sommet du mur, monter la caméra de 10 à 15 cm.
+  - Sans Roll, les deux pans montent vers les bords d'environ 4° chacun. Avec −4°, le pan droit est horizontal (0,4°) et le pan gauche monte de 8° vers l'avant. Le bas de caisse monte de 2° vers l'avant, la ligne d'épaule de 6°.
+  - Le roulis suit la convention d'UE 5.8 (`Rotator.h` : Roll positif dans le sens horaire, vu le long de +X ; `RotationTranslationMatrix.h`). Un Roll négatif fait donc monter la gauche de l'image.
+  - À 70 mm, depuis la même place, rotation (−4 ; 1 ; 132,6) : la voiture va de −0,72 à +0,87, elle remplit le cadre (le défi). À 85 mm, la voiture déborderait (de −1,21 à +0,78, voiture centrée sur sa roue) : il faudrait 14 à 15 m de recul.
+  - `CAM_Heros_Cinema`, en 2,39:1 et relevée à 2° : la voiture va de −0,68 à +0,43 de la hauteur recadrée, et le pan gauche du mur arrive à +0,83 au bord gauche. À 1°, il arriverait à +0,95, presque sans ciel ;
 - `CAM_Profil`, 40 mm, (100 ; −950 ; 72), horizontale : la voiture de −0,35 à +0,80, de −0,34 à +0,35 ; le sommet du mur, au fond, à +0,46 ;
 - `CAM_Detail`, 100 mm, 1:1, à 6,5 m de la roue : cadre de 1,56 m de côté, la roue en occupe environ la moitié ;
 - `CAM_Dessus`, 24 mm, 1:1, à 22 m : le cadre couvre 19 m au sommet du mur ; la voiture en occupe 21 % ;
@@ -944,6 +951,10 @@ Sans compensation à 0 dans la caméra, les réglages du plein jour se cumulent 
 25. `CAM_Dessus` : la caméra à 22 m sous l'HDRI, le cadre sur le carré du mur.
 26. Le *Relative Offset* de `CAM_Heros_Suivi`.
 27. Le copier-coller vers `L_Yaris`.
+28. **Le Roll de `CAM_Heros` :**
+    - le signe de *Rotation X* dans *Details* : −4 doit faire monter la gauche de l'image ;
+    - le pan droit du mur doit être horizontal ;
+    - le toit doit rester sous le coin du mur, sans tangente.
 
 ### Les points à recaler
 
@@ -970,7 +981,7 @@ Par la recette du projet de base, puis à l'écran :
 
 L'objectif du chapitre reste juste. Les ancres 2 à 7 changent de contenu ; la 8 est nouvelle.
 
-## Les décisions prises par délégation, et les questions ouvertes
+## Les décisions prises par délégation, et celles du formateur
 
 ### Décisions prises par délégation (à confirmer par le formateur)
 
@@ -988,13 +999,17 @@ Reprises des versions précédentes :
 Nouvelles, de la v3.1 (3 décembre 2026) :
 
 10. **Une section « Composer une image », de 30 minutes,** prise sur les autres sections (voir « Le minutage »). Elle enseigne la composition avec les repères de la vue cinématique, lus dans les sources d'UE 5.8.
-11. **`CAM_Heros` à 70 mm et non 85 mm,** depuis la diagonale avant gauche, à 11,5 m, à 55 cm du sol. À 85 mm, la voiture déborde du cadre : il faudrait 14 à 15 m de recul, que le mur n'offre pas. À 70 mm, la voiture remplit le cadre ; la règle des tiers porte alors sur son point fort et sur les lignes horizontales, et l'air est laissé devant elle. Le défi « la même place, deux images » montre la version à 50 mm, la voiture sur un tiers.
+11. **`CAM_Heros` à 50 mm, la voiture sur le tiers droit, inclinée de 4° (Roll −4°)** : validée par le formateur le 3 décembre. Elle est placée sur la diagonale avant gauche, à 11,5 m, à 55 cm du sol, avec la rotation (−4 ; 1 ; 128,5).
+   - Le Roll rend horizontal le pan droit du mur et fait monter le pan gauche vers l'avant de la voiture.
+   - 85 mm reste impossible : il faudrait 14 à 15 m de recul.
+   - La version à 70 mm, qui remplit le cadre, devient le défi « la même place, deux images ».
+   - `CAM_Heros_Cinema` et `CAM_Heros_Suivi` héritent de la focale et du Roll ; `CAM_Heros_Cinema` est relevée d'un degré pour le format large.
 12. **`CAM_Profil` à 40 mm, contre le mur, décalée sans être tournée.** Le mur limite le recul à 8,5 m du flanc ; c'est ce recul qui fait la perspective. 40 mm y laisse un tiers d'air devant la voiture.
 13. **`CAM_Detail` : la roue avant gauche et la ligne de flanc,** en rasant le flanc depuis l'avant, à 100 mm, f/2,8. La profondeur de champ guide la lecture.
 14. **`CAM_Plongee` devient `CAM_Dessus`,** une vue zénithale en 1:1, à 24 mm, à 22 m : la voiture inscrite dans le carré du mur, le nom du signet « dessus » du chapitre 1.
 15. **`CAM_Arriere` en contre-jour,** sur la diagonale arrière gauche, à 70 mm, un cran plus clair.
 16. **`CAM_Heros_Cinema`,** le recadrage 2,39:1 du formateur, en palier, hors livrables.
-17. **Le soleil demandé à la recette :** azimut d'environ +30°, hauteur 30 à 35°, pour sculpter l'image héros et donner un contre-jour à `CAM_Arriere`.
+17. **Le soleil demandé à la recette :** azimut d'environ +30°, hauteur 30 à 35°, pour sculpter l'image héros et donner un contre-jour à `CAM_Arriere`. Validé par le formateur le 3 décembre, à confirmer sur visuel.
 18. **La compensation à 0 dans chaque caméra,** puis les réglages du plein jour (EV 14 : f/8, 1/250 s, ISO 100). Sans elle, la compensation de −4 du volume s'ajouterait aux réglages de l'appareil (écart de mise en œuvre de la décision 9, signalé à la session principale le 3 décembre ; validé, il devient la règle de toute la semaine, chapitre 6 compris : chaque caméra prend ensuite les réglages de son niveau).
 19. **Le défi ★★ « exposition entièrement physique » devient « la vue comme posemètre » :** les caméras sont désormais entièrement physiques.
 20. **Les conseils de composition pour `CAM_Tournette` et `CAM_Travelling`** sont transmis au chapitre 6 (voir « Ce que le chapitre 5 laisse au chapitre 6 »).
@@ -1024,16 +1039,18 @@ Les réponses des tours précédents restent intégrées (logiciels d'image, dif
 
 Les compositions de la v3.1 sont validées et reportées dans le découpage (plateau remasterisé, décisions 9, 10 et 11) et dans la recette :
 - **le soleil,** à un azimut de +30°, à 30 à 35° de hauteur, jamais sous 20° : la recette le règle et le contrôle depuis `CAM_Heros`. La hauteur du soleil étant propre à chaque HDRI, elle compte désormais dans le choix de l'HDRI ;
-- **les caméras :** `CAM_Heros` à 70 mm, à 11,5 m sur la diagonale (la recette vérifie qu'elle reste à l'intérieur du mur), `CAM_Detail`, `CAM_Profil` à 40 mm décalée d'environ 90 cm vers l'avant, `CAM_Situation` ; les paliers `CAM_Dessus`, `CAM_Arriere`, `CAM_Situation_Soleil`, `CAM_Heros_Cinema` et `CAM_Heros_Suivi`. Elles sont aussi les signets du chapitre 1 ;
+- **les caméras :** `CAM_Heros` à 11,5 m sur la diagonale, la recette vérifiant qu'elle reste à l'intérieur du mur (70 mm à l'arbitrage ; 50 mm et Roll −4° après la décision du formateur, ci-dessous), `CAM_Detail`, `CAM_Profil` à 40 mm décalée d'environ 90 cm vers l'avant, `CAM_Situation` ; les paliers `CAM_Dessus`, `CAM_Arriere`, `CAM_Situation_Soleil`, `CAM_Heros_Cinema` et `CAM_Heros_Suivi`. Elles sont aussi les signets du chapitre 1 ;
 - **l'exposition :** la compensation à 0 dans chaque caméra devient une règle de la semaine (décision 9) ;
 - **la structure** en huit sections et la section 2 : les ancres `ch5_sec1_title` à `ch5_sec8_title` iront dans `course_data.dart` à l'intégration ;
 - **le chapitre 6** reçoit les conseils de composition ; il ne reprend pas `CAM_Heros_Suivi` dans sa séquence, mais en tire une image fixe, en palier.
 
-### Questions ouvertes pour le formateur
+### Décisions du formateur sur l'image héros et le soleil (3 décembre)
 
-Les deux questions ci-dessous sont tranchées à titre provisoire par l'arbitrage du 3 décembre ; le formateur peut encore les revoir.
+| Sujet | Réponse | Ce que le plan en fait |
+|---|---|---|
+| L'image héros | 50 mm, la voiture sur un tiers ; éventuellement une légère rotation de la caméra sur son axe de vue pour dynamiser le plan | **Validée par le formateur :** `CAM_Heros` à 50 mm, la voiture sur le tiers droit, Roll −4° (décision 11) ; la version à 70 mm devient un défi |
+| Le soleil | Un peu sur la droite de la voiture, à 30 à 35° de hauteur ; la composition et l'ambiance sont à confirmer sur visuel | **Validé par le formateur** (décision 17) |
 
-1. **La direction du soleil.** Acceptez-vous un soleil devant la voiture, un peu sur sa droite (azimut +30°), à 30 à 35° de hauteur ? Il sculpte l'image héros et donne un contre-jour à la vue arrière ; le profil gauche est alors dans une ombre douce.
-2. **L'image héros à 70 mm.** Sur le plateau, 85 mm ne laisse pas la voiture entière ; 70 mm la fait remplir le cadre. Préférez-vous cette image, ou la même place à 50 mm, la voiture sur un tiers avec plus d'air ?
+Il ne reste aucune question ouverte pour le chapitre 5.
 
 Pour information : Affinity demande un compte Canva gratuit ; GIMP n'en demande aucun.
