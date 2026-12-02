@@ -47,4 +47,11 @@ app.*.map.json
 # Inno Setup output folder
 /Output/
 
+# Données sources de la Yaris (données de production, volumineuses) : jamais dans le dépôt public
+/_resources/yaris_data_src/
+# Données sources de la voiture Julietta (produit Superhive sous licence) : jamais dans le dépôt public
+/_resources/julietta_data_src/
+# Sorties des scripts d'exercices (contiennent la Yaris préparée)
+/tool/exercices_ch2/out/
+
 
