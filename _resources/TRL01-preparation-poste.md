@@ -47,7 +47,7 @@ Ces chemins ne changent plus de la semaine : certains imports retrouvent leur fi
 
 ## 5. Le projet `TRL01_PhotoStudio`
 
-Ce projet, créé depuis un modèle d'Epic Games, fournit deux éléments de la semaine : la voiture d'appoint, la ConceptCar, dès la partie 6, et un fond de studio arrondi, que vous récupérerez au jour 1.
+Ce projet, créé depuis un modèle d'Epic Games, fournit deux éléments de la semaine : la voiture d'appoint, la ConceptCar, et un fond de studio arrondi. Vous les ferez entrer tous les deux dans votre projet au jour 1.
 
 - [ ] Dans le navigateur de projets d'Unreal Engine 5.8, cliquez sur la catégorie *Automotive Product Design & Manufacturing*.
 - [ ] Sélectionnez le modèle *Photo Studio*.
@@ -59,15 +59,14 @@ Ce projet, créé depuis un modèle d'Epic Games, fournit deux éléments de la 
 
 ## 6. Le projet de base `TRL01_Imagerie`
 
-C'est le projet de la semaine, préparé par le formateur : un plateau de prise de vue, avec un mur courbe, un sol et un éclairage par image. Il est livré sans la voiture, qui est un contenu d'Epic Games : vous la copiez depuis `TRL01_PhotoStudio`.
+C'est le projet de la semaine, préparé par le formateur. Il part d'un plateau de prise de vue encore brut, un sol et un mur courbe, et d'une scène de démonstration. La voiture, un contenu d'Epic Games, n'y est pas encore : vous la ferez entrer au jour 1, depuis `TRL01_PhotoStudio`.
 
 - [ ] **Téléchargez `TRL01_ch1_projet.zip`** depuis la page des fichiers d'exercice de la formation :
   `https://github.com/M-Juguet/VIVFormation_Support_UnrealEngineImagery/releases/download/exercices/TRL01_ch1_projet.zip`
 - [ ] **Extrayez-le dans `C:\TRL01\Projets\`.** Clic droit sur l'archive, *Extraire tout...*, puis remplacez le dossier de destination proposé par `C:\TRL01\Projets`. Vous devez obtenir le fichier `C:\TRL01\Projets\TRL01_Imagerie\TRL01_Imagerie.uproject`, sans dossier intermédiaire.
-- [ ] **Copiez la ConceptCar, éditeur fermé.** Dans l'Explorateur Windows, copiez le dossier `C:\TRL01\Projets\TRL01_PhotoStudio\Content\ConceptCar\`, puis collez-le dans `C:\TRL01\Projets\TRL01_Imagerie\Content\`. Vous obtenez `TRL01_Imagerie\Content\ConceptCar\`, au même niveau que le dossier `TRL01`.
 - [ ] **Ouvrez `TRL01_Imagerie` une première fois.** Dans le lanceur, page *Library*, liste *My Projects*, ou par un double-clic sur `TRL01_Imagerie.uproject`. Si Windows demande avec quelle version l'ouvrir, choisissez Unreal Engine 5.8.
 - [ ] **Attendez la fin de la compilation des shaders.** Elle est plus longue que pour `TRL01_PhotoStudio` : le projet utilise la nouvelle architecture des matériaux d'Unreal Engine, Substrate. Laissez l'éditeur ouvert jusqu'à ce que la notification disparaisse.
-- [ ] **Vérifiez que la ConceptCar est visible sur le plateau,** devant le mur courbe. Si elle manque, ou si un message signale des assets introuvables, fermez l'éditeur, vérifiez l'emplacement du dossier `ConceptCar`, puis rouvrez le projet.
+- [ ] **Vérifiez que le projet s'ouvre sur le plateau :** un sol et un mur courbe gris, sous un ciel. Si un message signale des assets introuvables, fermez l'éditeur, vérifiez l'extraction de l'archive, puis rouvrez le projet.
 - [ ] **Fermez l'éditeur sans rien modifier.** N'activez aucun plugin et ne changez aucun réglage : ce sont des gestes du jour 1.
 
 Cette copie de dossier, éditeur fermé, est un cas à part : un dossier complet, recopié au même chemin. Pendant la formation, on ne déplace jamais un asset dans l'Explorateur Windows.
@@ -112,7 +111,7 @@ Avant le jour 1, sur chaque poste :
 - [ ] Unreal Engine 5.8 installé avec les modèles de projet, et lancé une fois ;
 - [ ] les dossiers `C:\TRL01\Projets\` et `C:\TRL01\Exercices\ch1\` à `ch6\`, hors OneDrive ;
 - [ ] le projet `TRL01_PhotoStudio`, ouvert une fois jusqu'au bout ;
-- [ ] le projet `TRL01_Imagerie` extrait dans `C:\TRL01\Projets\`, avec le dossier `ConceptCar` copié, ouvert une fois jusqu'au bout, la ConceptCar visible sur le plateau ;
+- [ ] le projet `TRL01_Imagerie` extrait dans `C:\TRL01\Projets\`, ouvert une fois jusqu'au bout, sur le plateau ;
 - [ ] 7-Zip ; DJV ou Blender, Blender pour le défi du détourage ; en option, Affinity (compte Canva gratuit) ou GIMP 3 ;
 - [ ] pour les utilisateurs de CATIA, un fichier d'essai non confidentiel ; pour ceux d'Alias, le formateur prévenu et le fichier exporté en STEP ;
 - [ ] aucun réglage modifié dans `TRL01_Imagerie`, aucun autre fichier d'exercice téléchargé.

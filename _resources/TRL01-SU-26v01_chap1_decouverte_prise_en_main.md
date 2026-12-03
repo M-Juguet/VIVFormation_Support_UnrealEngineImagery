@@ -11,12 +11,14 @@
 - configurer le projet : plugins, unités, espace de couleurs, qualité de la vue ;
 - ranger vos assets dans une arborescence claire, les nommer, les déplacer sans rien casser, et faire passer un asset d'un projet à l'autre ;
 - placer des formes simples et les régler au millimètre.
-Vous terminerez la journée par une mise en place sur le plateau : la voiture sur un podium tournant, prête à être présentée.
+Vous terminerez la journée en posant la ConceptCar sur le plateau de votre projet, puis par une mise en place : la voiture sur un podium tournant, prête à être présentée.
 
 ### Ce que vous allez construire cette semaine
-Toute la semaine, vous travaillez sur un projet de base simple : un plateau de prise de vue, avec un mur courbe, un sol et un éclairage par image, et une voiture d'appoint, la ConceptCar d'Epic Games. Vous l'habillerez de vos propres matériaux, vous l'éclairerez sur le plateau, dans un studio et au bord d'un parc, vous placerez vos caméras, et vendredi vous calculerez vous-même des images comme celles-ci.
+Toute la semaine, vous construisez un projet pas à pas, comme dans une chaîne de production réelle : de l'arrivée des données jusqu'à l'image rendue. Il part d'un plateau de prise de vue encore brut, un sol et un mur courbe, sur lequel vous posez une voiture d'appoint, la ConceptCar d'Epic Games. Chaque jour ajoute une étape : vous habillez le décor et la voiture de vos propres matériaux, vous les éclairez sur le plateau, dans un studio et au bord d'un parc, vous placez vos caméras, et vendredi vous calculez vous-même des images comme celles-ci.
 
-En parallèle, des exercices de mise en situation vous font traiter de véritables données de production : une Toyota Yaris complète, livrée par un constructeur, et des pièces de CAO. Ils sont annoncés et minutés, et vous pouvez en sauter un sans rien perdre du parcours.
+Chaque notion se découvre d'abord sur une scène très simple, avec des sphères et des *shader balls* ; vous l'appliquez ensuite sur votre projet.
+
+Pour aller plus loin, une Toyota Yaris complète, livrée par un constructeur, vous permet de traiter de véritables données de production. Ces mises en situation sont facultatives : en séance si le temps le permet, ou entre les séances.
 
 ![Figure 1.1 : Le visuel visé en fin de semaine : la ConceptCar sur le plateau, en trois quarts avant, caméra basse, composée sur les tiers, au format 16:9.](assets/images/placeholder_plateau_remasterise_heros_unreal.jpg)
 
@@ -42,10 +44,10 @@ Une longue focale aplatit la perspective : la voiture se lit comme sur un plan, 
 
 ### Le parcours de la semaine
 La formation suit le travail réel d'un imageur, d'une étape à la suivante :
-- **Jour 1** : découvrir l'éditeur, ouvrir et configurer le projet, ranger.
-- **Jour 2** : importer des données de plusieurs sources, puis, en atelier, la Yaris complète.
-- **Jour 3** : créer les matériaux de la ConceptCar, puis les appliquer à la Yaris.
-- **Jour 4** : éclairer, par image sur le plateau, avec des lumières dans un studio, au soleil au bord d'un parc.
+- **Jour 1** : découvrir l'éditeur, ouvrir, configurer et ranger le projet, y faire entrer la ConceptCar.
+- **Jour 2** : importer des données de plusieurs sources et préparer leur géométrie.
+- **Jour 3** : créer les matériaux du décor et de la ConceptCar.
+- **Jour 4** : éclairer le plateau par une image et un soleil, puis un studio et un extérieur.
 - **Jour 5** : régler les caméras et l'image le matin, animer et calculer les rendus l'après-midi.
 Chaque journée part du travail de la veille. Si vous en manquez une, un paquet de secours vous permet de reprendre avec le groupe.
 
@@ -69,7 +71,7 @@ Pour votre métier, la catégorie la plus proche est *Automotive Product Design 
 2. Sélectionnez le modèle *Blank*. Sa description s'affiche à droite.
 3. En bas, choisissez l'emplacement dans *Project Location* et tapez le nom dans *Project Name*, sans espace ni accent.
 4. Cliquez sur *Create*.
-Ce modèle n'affiche pas d'autres options : il a déjà fait ses choix, dont le ray tracing matériel et les outils d'import de la CAO. Un projet neuf de ce modèle s'ouvre sur un niveau nommé `Main`. C'est exactement ainsi qu'est né le projet de base de la formation ; lui a retiré `Main`, et il démarre sur son propre niveau, `L_Plateau`.
+Ce modèle n'affiche pas d'autres options : il a déjà fait ses choix, dont le ray tracing matériel et les outils d'import de la CAO. Un projet neuf de ce modèle s'ouvre sur un niveau nommé `Main`. C'est exactement ainsi qu'est né le projet de départ de la formation ; lui a retiré `Main`, et il démarre sur son propre niveau, `L_Plateau`.
 
 ![Figure 1.6 : Le navigateur de projets : la catégorie Automotive Product Design & Manufacturing, le modèle Blank sélectionné, l'emplacement et le nom du projet en bas.](assets/images/placeholder_project_browser_mfg_blank_unreal.jpg)
 
@@ -78,7 +80,7 @@ Le projet `TRL01_Imagerie` a été préparé avant la formation, dans `C:\TRL01\
 1. Dans le lanceur, onglet *Unreal Engine*, page *Library*, cliquez sur *Launch* sous la version 5.8.
 2. Dans le navigateur de projets, rubrique *Recent Projects*, double-cliquez sur `TRL01_Imagerie`.
 3. S'il n'apparaît pas, cliquez sur *Browse...*, puis choisissez `C:\TRL01\Projets\TRL01_Imagerie\TRL01_Imagerie.uproject`.
-Le projet s'ouvre sur le niveau `L_Plateau`, avec la ConceptCar devant le mur courbe.
+Le projet s'ouvre sur le niveau `L_Plateau` : le plateau brut, un sol et un mur courbe sous le ciel par défaut.
 
 > [!WARNING]
 > Les projets de la formation sont dans `C:\TRL01\Projets\`, et les fichiers d'exercice dans `C:\TRL01\Exercices\chN\` : `C:\TRL01\Exercices\ch1\` pour aujourd'hui. Ces chemins sont courts, sans espace ni accent, et hors d'un dossier synchronisé comme OneDrive. Un projet Unreal Engine contient des milliers de fichiers aux noms parfois longs : un chemin trop long ou une synchronisation en arrière-plan provoquent des erreurs difficiles à comprendre.
@@ -95,24 +97,22 @@ title: "Patienter pendant la compilation"
 Pendant la compilation, une notification s'affiche en bas à droite de l'éditeur et compte les shaders restants. Vous pouvez déjà regarder l'interface, mais l'affichage reste incomplet tant que le compte n'est pas à zéro. Ne fermez pas l'éditeur : la compilation reprendrait au début des shaders manquants à la prochaine ouverture.
 ```
 
-### Ce que contient le projet de base
-Le niveau `L_Plateau` est un plateau de prise de vue, conçu pour le rendu automobile. Il contient :
-- la voiture, `ConceptCar` ;
-- un mur courbe, `Mur`, et un sol, `Sol` ;
-- un *HDRI Backdrop*, qui éclaire la scène avec l'image d'un ciel de jour et l'affiche autour du plateau ;
-- un volume de post-traitement, `PPV_Global`, qui règle notamment l'exposition de l'image.
-Le plateau est déjà éclairé : le chapitre 4 vous explique comment, et comment changer cet éclairage.
+### Ce que contient le projet de départ
+Le projet ne contient que ce dont vous avez besoin aujourd'hui :
+- `L_Plateau`, le plateau de prise de vue, encore brut : un sol, `Sol`, et un mur courbe, `Mur`, en gris neutre. Il est éclairé par le soleil et le ciel par défaut du modèle d'Epic, `SunSky`, avec un brouillard de hauteur et un volume de post-traitement qui règle l'exposition de lui-même ;
+- `L_Demo_Ch1`, la scène de démonstration : un sol, trois *shader balls* et trois sphères, pour découvrir chaque notion avant de l'appliquer.
+Le reste viendra jour après jour : la voiture dès aujourd'hui, les matériaux au chapitre 3, l'éclairage définitif au chapitre 4.
 
-Dans le dossier `Content`, le dossier `ConceptCar` contient la voiture d'Epic Games, copiée pendant la préparation depuis le projet `TRL01_PhotoStudio` : on n'y touche pas. Le dossier `InterchangePipeline`, hérité du modèle, règle les imports du chapitre 2 : on le laisse aussi tel quel. Le dossier `TRL01` contient le niveau, dans `Maps`, et le décor du plateau, dans `Environment/Plateau`.
+Dans le dossier `Content`, le dossier `TRL01` contient les deux niveaux, dans `Maps`, et le maillage du mur, dans `Environment/Plateau`. Le dossier `InterchangePipeline`, hérité du modèle, règle les imports du chapitre 2 : on le laisse tel quel.
 
-`L_Plateau` est le niveau de référence de la semaine. Vous ne le modifierez pas aujourd'hui : vos niveaux de travail en seront des copies, qui garderont le plateau, son éclairage et `PPV_Global`.
+`L_Plateau` est le niveau de votre projet : vous l'enrichirez chapitre après chapitre. Aujourd'hui, vous n'y ajoutez que la ConceptCar, pendant l'atelier ; vos essais se font dans des copies.
 
-![Figure 1.8 : Le niveau L_Plateau à l'ouverture : la ConceptCar devant le mur courbe, et à droite la liste des acteurs du niveau.](assets/images/placeholder_plateau_outliner_unreal.jpg)
+![Figure 1.8 : Le niveau L_Plateau à l'ouverture : le sol et le mur courbe en gris, sous le ciel par défaut, et à droite la liste des acteurs du niveau.](assets/images/placeholder_plateau_outliner_unreal.jpg)
 
 ```resource
-title: "Projet de base de la formation"
-description: "Le projet TRL01_Imagerie, sans la ConceptCar. Il est déjà sur votre poste après la préparation. Si vous devez le réinstaller, suivez la consigne de préparation du poste : extraction dans le dossier des projets de la formation, puis copie de la ConceptCar depuis TRL01_PhotoStudio, éditeur fermé."
-fileName: "TRL01_ch1_projet.zip (taille à venir)"
+title: "Projet de départ de la formation"
+description: "Le projet TRL01_Imagerie de départ : le plateau brut et la scène de démonstration. Il ne contient pas la ConceptCar, que vous faites entrer vous-même en section 6. Extrayez l'archive dans le dossier des projets de la formation, puis ouvrez TRL01_Imagerie.uproject."
+fileName: "TRL01_ch1_projet.zip (0,1 Mo)"
 downloadUrl: "https://github.com/M-Juguet/VIVFormation_Support_UnrealEngineImagery/releases/download/exercices/TRL01_ch1_projet.zip"
 ```
 
@@ -155,10 +155,10 @@ Dans une scène, la lumière ne vient pas seulement des lampes. Elle rebondit su
 
 Lumen calcule les deux en continu. Si vous déplacez le soleil ou un objet, l'éclairage indirect et les reflets se mettent à jour, sans calcul préalable. Dans votre projet, Lumen est déjà réglé pour l'illumination globale (*Dynamic Global Illumination Method*) et pour les reflets (*Reflection Method*). Le chapitre 4 vous apprendra à le régler.
 
-![Figure 1.9 : Un grand panneau blanc posé à côté de la ConceptCar : la carrosserie le reflète et reçoit la lumière qu'il renvoie, aussitôt, sans aucun calcul préalable.](assets/images/placeholder_lumen_panneau_conceptcar_unreal.jpg)
+![Figure 1.9 : Dans la scène de démonstration, un grand panneau blanc posé à côté des shader balls : elles le reflètent et reçoivent la lumière qu'il renvoie, aussitôt, sans aucun calcul préalable.](assets/images/placeholder_lumen_panneau_conceptcar_unreal.jpg)
 
 ### Le ray tracing matériel
-Les cartes graphiques récentes, comme les NVIDIA RTX, savent lancer des rayons très rapidement. Unreal Engine s'en sert pour rendre Lumen, les ombres et les reflets plus précis : c'est le **ray tracing matériel**. Le projet de base l'active. Sur une carte qui ne le permet pas, Lumen se rabat sur une méthode logicielle, moins précise.
+Les cartes graphiques récentes, comme les NVIDIA RTX, savent lancer des rayons très rapidement. Unreal Engine s'en sert pour rendre Lumen, les ombres et les reflets plus précis : c'est le **ray tracing matériel**. Le projet de départ l'active. Sur une carte qui ne le permet pas, Lumen se rabat sur une méthode logicielle, moins précise.
 
 ### Nanite : la géométrie sans compter
 Une pièce CAO convertie en triangles peut en compter plusieurs millions. Un moteur temps réel classique impose de préparer des versions allégées de chaque pièce, les niveaux de détail, pour garder la fluidité.
@@ -208,7 +208,7 @@ Le fichier .uproject ouvre le projet. Le dossier Config contient les réglages d
 > Ne déplacez et ne renommez jamais un asset dans l'Explorateur Windows. Les assets se référencent entre eux : un matériau pointe vers ses textures, un niveau vers ses maillages. Seul l'éditeur sait mettre ces liens à jour, et la section 6 vous montre comment faire. La copie du dossier `ConceptCar`, faite pendant la préparation du poste, est la seule exception : un dossier complet, copié au même chemin, éditeur fermé.
 
 > [!NOTE]
-> Substrate, la nouvelle architecture des matériaux d'Unreal Engine, est actif dans le projet de base : le chapitre 3 vous la présente.
+> Substrate, la nouvelle architecture des matériaux d'Unreal Engine, est actif dans le projet de départ : le chapitre 3 vous la présente.
 
 ```quiz
 question: "Que calcule Lumen en continu, pendant que vous travaillez ?"
@@ -280,7 +280,7 @@ imagePath: "assets/images/placeholder_outliner_panel_unreal.jpg"
 caption: "Figure 1.16 : L'Outliner du niveau L_Plateau : la liste des acteurs, l'œil de chaque ligne et la barre de recherche."
 title: "La liste des acteurs"
 ---
-La capture montre les acteurs du niveau L_Plateau : ConceptCar, Mur, Sol, l'HDRI Backdrop et PPV_Global. La colonne de droite indique le type de chaque acteur. Un double-clic sur un nom cadre l'acteur dans la vue 3D.
+La capture montre les acteurs du niveau L_Plateau : Sol, Mur, SunSky, le brouillard ExponentialHeightFog et le volume PostProcessVolume. La colonne de droite indique le type de chaque acteur. Un double-clic sur un nom cadre l'acteur dans la vue 3D.
 ```
 
 ### Le panneau Details
@@ -289,10 +289,10 @@ La capture montre les acteurs du niveau L_Plateau : ConceptCar, Mur, Sol, l'HDRI
 ```side-by-side
 layout: "textLeft"
 imagePath: "assets/images/placeholder_details_panel_unreal.jpg"
-caption: "Figure 1.17 : Le panneau Details de l'acteur ConceptCar : son composant en haut, la barre de recherche, la catégorie Transform, puis ses cinq emplacements de matériau."
+caption: "Figure 1.17 : Le panneau Details d'une shader ball de la scène de démonstration : son composant en haut, la barre de recherche, la catégorie Transform, puis ses emplacements de matériau."
 title: "Les propriétés d'un acteur"
 ---
-L'acteur ConceptCar est sélectionné. En haut, son composant de maillage. Dessous, la catégorie Transform donne Location, Rotation et Scale, puis la catégorie Materials montre ses cinq emplacements : CarPaint pour la peinture, Plastic_Black_FullGloss pour les vitrages, Plastic_Black_Matte, Metal et TireRubber. Chaque catégorie se replie d'un clic sur son titre.
+La shader ball ShaderBall_02 est sélectionnée. En haut, son composant de maillage. Dessous, la catégorie Transform donne Location, Rotation et Scale, puis la catégorie Materials montre ses trois emplacements de matériau. Chaque catégorie se replie d'un clic sur son titre. Vous retrouverez la même organisation sur la ConceptCar, avec ses cinq emplacements.
 ```
 
 ### Le panneau Place Actors
@@ -460,7 +460,7 @@ Le sous-menu Bookmarks, accessible depuis la barre de la vue 3D, liste les signe
 ```
 
 > [!CAUTION]
-> Dans le niveau `L_Plateau`, enregistrez trois signets : une vue d'ensemble du plateau (`Ctrl + 1`), une vue de trois quarts avant de la ConceptCar (`Ctrl + 2`) et une vue de profil (`Ctrl + 3`). Faites ensuite le tour de la voiture avec `F` et `Alt`, rejoignez le mur en vol, puis revenez à la vue d'ensemble avec `1`. N'enregistrez pas `L_Plateau` : l'atelier vous fera poser vos signets dans votre propre niveau.
+> Dans le niveau `L_Plateau`, enregistrez trois signets : une vue d'ensemble du plateau (`Ctrl + 1`), une vue depuis un coin du mur (`Ctrl + 2`) et une vue au ras du sol, vers le centre (`Ctrl + 3`). Sélectionnez ensuite le mur, cadrez-le avec `F`, tournez autour avec `Alt`, rejoignez le centre du plateau en vol, puis revenez à la vue d'ensemble avec `1`. N'enregistrez pas `L_Plateau` : l'atelier vous fera poser vos signets dans votre propre niveau.
 
 ```quiz
 question: "Comment enregistrer la vue actuelle de la vue 3D, puis y revenir plus tard ?"
@@ -488,11 +488,11 @@ Les deux fenêtres ont une barre de recherche : c'est le moyen le plus rapide de
 ### Les plugins : le constat
 Un plugin ajoute une fonction au moteur : un format d'import, un outil, un type d'acteur. La fenêtre *Edit > Plugins* les liste tous, avec une case *Enabled* pour chacun.
 
-Le projet de base est né du modèle *Blank* de la catégorie *Automotive Product Design & Manufacturing* : il a hérité de ses plugins. Il active déjà :
+Le projet de départ est né du modèle *Blank* de la catégorie *Automotive Product Design & Manufacturing* : il a hérité de ses plugins. Il active déjà :
 - *Datasmith Importer* et *Datasmith CAD Importer* : l'import de la CAO, au chapitre 2 ;
 - *Interchange* : l'import des formats polygonaux, au chapitre 2 ;
-- *HDRIBackdrop* : l'éclairage par image du plateau ;
-- *Sun Position Calculator* : le soleil du chapitre 4 ;
+- *HDRIBackdrop* : l'éclairage par image, au chapitre 4 ;
+- *Sun Position Calculator* : le soleil et le ciel par défaut du plateau, `SunSky`, et le soleil du chapitre 4 ;
 - *Movie Render Queue* et *Movie Render Queue Additional Render Passes* : le calcul des images, au chapitre 6 ;
 - *Modeling Tools Editor Mode* : les retouches de géométrie, si besoin ;
 - *Variant Manager*, *Dataprep*, *AxF*, *Datasmith C4D Importer* et *Python Editor Script Plugin*, utiles en production.
@@ -638,21 +638,21 @@ Show Engine Content ajoute le dossier Engine à l'arborescence ; Show Plugin Con
 ```
 
 ### L'arborescence de la formation
-Tout votre travail de la semaine se range dans un seul dossier, `TRL01`. Le projet de base l'a commencé ; vous le complétez aujourd'hui avec tous ses sous-dossiers :
-- `Maps` : les niveaux. Il contient déjà `L_Plateau` ;
-- `Environment` : le décor. Il contient déjà `Plateau`, le décor du plateau ; vous y rangerez tout à l'heure le cyclo, dans `HalfDome` ;
+Tout votre travail de la semaine se range dans un seul dossier, `TRL01`. Le projet de départ l'a commencé ; vous le complétez aujourd'hui avec tous ses sous-dossiers :
+- `Maps` : les niveaux. Il contient déjà `L_Plateau` et `L_Demo_Ch1` ;
+- `Environment` : le décor. Il contient déjà `Plateau`, avec le maillage du mur ; vous y rangerez tout à l'heure le cyclo, dans `HalfDome` ;
 - `Yaris`, avec `Polygonal` : la voiture de la mise en situation, importée au chapitre 2 ;
 - `Echantillons` : les données d'essai, comme les pièces CAO du chapitre 2 ;
 - `Materials`, avec `Master`, `Instances`, `Functions` et `Demo` : les matériaux du chapitre 3 ;
 - `Textures`, avec `LUT`, et `Decals` : les images des chapitres 3 et 5 ;
 - `Lighting`, avec `IES` et `HDRI` : les ressources d'éclairage du chapitre 4 ;
 - `Cinematics` : les séquences et les caméras des chapitres 5 et 6.
-À côté de `TRL01`, les dossiers `ConceptCar` et `InterchangePipeline` restent tels quels. Un dossier `Fab` apparaîtra au chapitre 4 : il est créé par le plugin Fab, et on le laisse aussi tel quel.
+À côté de `TRL01`, le dossier `InterchangePipeline` reste tel quel. Le dossier `ConceptCar` le rejoindra tout à l'heure, par migration, et restera lui aussi tel quel. Un dossier `Fab` apparaîtra au chapitre 4 : il est créé par le plugin Fab, et on le laisse aussi tel quel.
 
 ```side-by-side
 layout: "textRight"
 imagePath: "assets/images/placeholder_trl01_folder_tree_unreal.jpg"
-caption: "Figure 1.36 : L'arborescence TRL01 complète dans le Content Browser, avec ses sous-dossiers, à côté du dossier ConceptCar."
+caption: "Figure 1.36 : L'arborescence TRL01 complète dans le Content Browser, avec ses sous-dossiers, à côté du dossier InterchangePipeline."
 title: "Un dossier par type de contenu"
 ---
 Chaque chapitre sait où ranger ce qu'il produit, et chacun retrouve tout au même endroit. Un dossier vide n'a aucun coût : compléter toute l'arborescence dès le premier jour évite les rangements de dernière minute.
@@ -683,15 +683,15 @@ La formation y ajoute ses propres conventions, que la page d'Epic ne fixe pas :
 Quelques exemples : `SM_Bogie_Moteur`, `MI_Peinture_Bleu_Mat`, `T_Siege_Tissu_N`, `L_Cockpit_Revue`. D'autres préfixes viendront avec les outils qui les utilisent. Une exception vous attend au chapitre 2 : les maillages issus de la CAO, comme les pièces d'essai, gardent le nom de leur pièce, sans `SM_`, pour que leur réimport les retrouve. Ceux de la Yaris, polygonaux, prennent bien `SM_`.
 
 ### Le contenu d'Epic et le décor du plateau
-Le contenu d'Epic Games garde ses noms : la ConceptCar (`SM_AutomotiveTP_Car`, `MI_CarPaint`…) et le cyclo (`SM_HalfDome`) ne sont pas renommés. On les reconnaît à leur dossier. Les textures du décor du plateau, elles, suivent la nomenclature, avec un suffixe propre : `_ORD`, pour une texture qui réunit l'occlusion, la rugosité et le déplacement, comme `T_Plateau_Mur_ORD`.
+Le contenu d'Epic Games garde ses noms : la ConceptCar (`SM_AutomotiveTP_Car`, `MI_CarPaint`…) et le cyclo (`SM_HalfDome`) ne sont pas renommés. On les reconnaît à leur dossier. Votre contenu, lui, suit la nomenclature : le mur du plateau s'appelle `SM_Plateau_Mur`, et les matériaux et les textures que vous lui créerez au chapitre 3 s'appelleront `MI_Plateau_Mur` ou `T_Plateau_Mur_BC`.
 
 ```side-by-side
 layout: "textLeft"
 imagePath: "assets/images/placeholder_naming_plateau_unreal.jpg"
-caption: "Figure 1.37 : Le dossier TRL01/Environment/Plateau, nommé selon la nomenclature : le maillage SM_Plateau_Mur, le matériau M_Decor, ses instances MI_Plateau_Mur et MI_Plateau_Sol, et les textures T_Plateau_ suffixées."
+caption: "Figure 1.37 : Le dossier TRL01/Environment/Plateau : le maillage SM_Plateau_Mur, nommé selon la nomenclature."
 title: "Un nom qui dit ce qu'est l'asset"
 ---
-Le Content Browser trie les assets par nom. Avec les préfixes, le maillage, le matériau, ses instances et les textures se regroupent d'eux-mêmes. La recherche en profite aussi : taper MI_ affiche toutes les instances de matériau du projet.
+Le Content Browser trie les assets par nom. Avec les préfixes, un maillage, son matériau, ses instances et ses textures se regroupent d'eux-mêmes : vous le verrez au chapitre 3, quand ce dossier se remplira. La recherche en profite aussi : taper MI_ affiche toutes les instances de matériau du projet.
 ```
 
 > [!IMPORTANT]
@@ -706,7 +706,7 @@ Un niveau est un asset comme un autre : il se range dans `TRL01/Maps` et porte l
 Un astérisque sur l'onglet du niveau ou sur la vignette d'un asset signale une modification non enregistrée.
 
 ### Créer votre niveau de travail
-Cette semaine, chaque niveau de travail naît du niveau `L_Plateau`. Il hérite ainsi du plateau, de son éclairage et de `PPV_Global` :
+Cette semaine, chaque niveau de travail naît du niveau `L_Plateau`. Il hérite ainsi du plateau, de son éclairage et de son réglage d'image :
 1. *File > Open Level...*, puis `L_Plateau`, dans `TRL01/Maps`.
 2. *File > Save Current Level As...*.
 3. Choisissez le dossier `TRL01/Maps`.
@@ -723,7 +723,7 @@ La fenêtre reprend l'arborescence du Content Browser. Choisissez le dossier ava
 ```
 
 > [!WARNING]
-> La commande *File > New Level...* existe aussi, mais elle part d'un niveau vide ou générique : sans le plateau, son éclairage ni `PPV_Global`. Avec *Empty Level*, sans ciel ni lumière, le niveau s'affiche noir. Préférez *Save Current Level As...* depuis `L_Plateau`.
+> La commande *File > New Level...* existe aussi, mais elle part d'un niveau vide ou générique : sans le plateau, son éclairage ni son réglage d'image. Avec *Empty Level*, sans ciel ni lumière, le niveau s'affiche noir. Préférez *Save Current Level As...* depuis `L_Plateau`.
 
 > [!TIP]
 > Le projet s'ouvre sur `L_Plateau` : c'est son niveau de démarrage, réglé dans *Project Settings > Maps & Modes > Editor Startup Map*. Vous pouvez y choisir votre niveau de travail ; c'est une option.
@@ -731,15 +731,15 @@ La fenêtre reprend l'arborescence du Content Browser. Choisissez le dossier ava
 ### Passer des assets d'un projet à l'autre : Migrate
 Un asset ne se copie pas d'un projet à l'autre dans l'Explorateur Windows : ses dépendances resteraient derrière. La commande *Migrate...* copie l'asset avec tout ce dont il a besoin, matériaux et textures, dans le dossier `Content` d'un autre projet.
 
-Vous allez récupérer le fond de studio arrondi, ou cyclo, du modèle *Photo Studio*. Il servira au chapitre 4, pour le studio à éclairage artificiel, dans le niveau `L_Studio`. Le projet `TRL01_PhotoStudio` a été préparé sur votre poste à partir de ce modèle, avant la formation.
+Vous allez récupérer deux éléments du modèle *Photo Studio* : la ConceptCar, la voiture de la semaine, et le fond de studio arrondi, ou cyclo, qui servira au chapitre 4 pour le studio à éclairage artificiel, dans le niveau `L_Studio`. Le projet `TRL01_PhotoStudio` a été préparé sur votre poste à partir de ce modèle, avant la formation.
 1. *File > Open Project...*, puis `TRL01_PhotoStudio`. Le projet courant se ferme.
-2. Dans le Content Browser, ouvrez `Studios/Models/HalfDome`.
-3. Sélectionnez `SM_HalfDome`, puis `MI_HalfDomeFloor_Dark` avec `Ctrl` + clic.
-4. Clic droit, puis *Migrate...* (dans *Asset Actions*).
-5. La fenêtre liste les assets et leurs dépendances. Laissez tout coché, puis validez.
-6. Choisissez le dossier `Content` de votre projet : `C:\TRL01\Projets\TRL01_Imagerie\Content`.
+2. Dans le Content Browser, ouvrez `ConceptCar/Car` et sélectionnez `SM_AutomotiveTP_Car`.
+3. Clic droit, puis *Migrate...* (dans *Asset Actions*).
+4. La fenêtre liste l'asset et ses dépendances : ses matériaux et leurs textures. Laissez tout coché, puis validez.
+5. Choisissez le dossier `Content` de votre projet : `C:\TRL01\Projets\TRL01_Imagerie\Content`.
+6. Ouvrez ensuite `Studios/Models/HalfDome`. Sélectionnez `SM_HalfDome`, puis `MI_HalfDomeFloor_Dark` avec `Ctrl` + clic, et migrez-les de la même façon, vers le même dossier.
 7. *File > Open Project...*, puis `TRL01_Imagerie`.
-Le dossier `Studios` est arrivé dans le Content Browser de votre projet.
+Les dossiers `ConceptCar` et `Studios` sont arrivés dans le Content Browser de votre projet.
 
 ```side-by-side
 layout: "textLeft"
@@ -754,7 +754,7 @@ Vous n'avez sélectionné que deux assets, mais la liste en compte davantage : l
 > La destination de *Migrate...* est toujours le dossier `Content` du projet d'arrivée, et non le dossier du projet lui-même. Fermez aussi le projet d'arrivée avant de migrer : un éditeur ouvert sur ce projet ne verrait pas les nouveaux assets.
 
 ### Déplacer et renommer sans rien casser
-Les assets migrés gardent le chemin de leur projet d'origine : `Studios/Models/...`. Rangez-les dans votre arborescence :
+Les assets migrés gardent le chemin de leur projet d'origine. Le dossier `ConceptCar` reste où il est : c'est le contenu d'Epic Games, et on n'y touche pas. Le cyclo, lui, est arrivé dans `Studios/Models/...` : rangez-le dans votre arborescence :
 1. Glissez le dossier `HalfDome` sur le dossier `TRL01/Environment`, puis choisissez *Move Here*.
 2. Ouvrez `Studios/Models/Textures/Metal`, sélectionnez ses deux textures, glissez-les sur `TRL01/Environment/HalfDome`, puis *Move Here*.
 3. Gardez les noms : le contenu d'Epic Games ne se renomme pas. Pour vous exercer à renommer, créez un dossier `essai` dans `TRL01`, renommez-le `Essai` avec `F2`, puis supprimez-le.
@@ -806,7 +806,7 @@ options:
   - "Dans TRL01/Maps, sous le nom L_Plateau"
 correctIndices:
   - 1
-explanation: "Les niveaux se rangent dans **TRL01/Maps** et portent le préfixe **L_** : `L_Studio`. Le préfixe SM_ est réservé aux maillages, et `L_Plateau` reste le niveau de référence du projet de base, dont les autres niveaux sont des copies."
+explanation: "Les niveaux se rangent dans **TRL01/Maps** et portent le préfixe **L_** : `L_Studio`. Le préfixe SM_ est réservé aux maillages, et `L_Plateau` est déjà le niveau de votre projet, dont les autres niveaux sont des copies."
 ```
 
 ## 7. Placer et manipuler des objets
@@ -960,7 +960,7 @@ explanation: "Seule l'**attache** crée une hiérarchie : les enfants suivent le
 ## 8. Atelier : la mise en place sur le plateau
 
 > [!NOTE]
-> Où l'on en est : vous savez naviguer, ranger, placer et régler des objets. Pour présenter une voiture, on prépare d'abord sa mise en place : un podium qui tourne, quelques éléments de décor, des points de vue. C'est l'objet de cet atelier, dans un niveau à vous, né du plateau. Aucune notion nouvelle : vous réinvestissez toute la journée, sans ajouter ni lumière ni matériau. Le plateau reste éclairé comme il est.
+> Où l'on en est : vous savez naviguer, ranger, placer et régler des objets, et la ConceptCar est dans votre projet. Vous allez d'abord la poser sur le plateau de votre projet. Puis, pour la présenter, vous préparerez sa mise en place : un podium qui tourne, quelques éléments de décor, des points de vue, dans un niveau à vous, né du plateau. Aucune notion nouvelle : vous réinvestissez toute la journée, sans ajouter ni lumière ni matériau. Le plateau reste éclairé comme il est.
 
 ![Figure 1.48 : La mise en place terminée dans le niveau L_MiseEnPlace : la ConceptCar sur son podium, deux panneaux de présentation de part et d'autre, en Game View.](assets/images/placeholder_mise_en_place_plateau_unreal.jpg)
 
@@ -988,15 +988,18 @@ Toutes les positions se tapent avec leur unité dans *Location*. Les échelles s
 - `Panneau_G` et `Panneau_D` : *Cube* ; *Scale* 0.05, 1.2, 2.4. Ce sont des panneaux de 5 cm d'épaisseur, 1,2 m de large et 2,4 m de haut, posés au sol de part et d'autre de la voiture, à environ 3,5 m de son centre, et tournés de 30° vers elle.
 
 ### La marche à suivre
-1. Ouvrez `L_Plateau`, puis *Save Current Level As...* dans `TRL01/Maps`, sous le nom `L_MiseEnPlace`.
-2. Sélectionnez `ConceptCar` et lisez sa *Location* : c'est le centre de la voiture, au sol.
-3. Placez un *Empty Actor*, nommez-le `Tournette`, et posez-le à ces X et Y, Z à 0.
-4. Placez le podium, à ses cotes, centré sur `Tournette`.
-5. Montez la ConceptCar de 10 cm : elle se pose sur le podium.
-6. Attachez dans l'Outliner le podium et la ConceptCar à `Tournette`.
-7. Réglez la *Rotation* Z de `Tournette` à `45` : la voiture et le podium tournent ensemble, sans que la voiture glisse. Revenez à 0.
-8. Enregistrez quatre signets, aux places que le chapitre 5 donnera à ses caméras : `Ctrl + 1` pour la vue héros, depuis la diagonale avant gauche du plateau, à environ 11,5 m de la voiture, l'œil à 55 cm du sol ; `Ctrl + 2` pour le profil, face au flanc gauche, à environ 9,5 m, à hauteur de caisse ; `Ctrl + 3` pour le détail, devant la voiture à gauche, à environ 6,5 m de la roue avant gauche, l'œil à 45 cm du sol ; `Ctrl + 4` pour la vue de dessus, au zénith, à environ 22 m. Un signet n'a pas de focale : la vue de travail ne montre pas exactement le cadre de la future image, et le chapitre 5 posera une vraie caméra à cette place, légèrement inclinée pour la vue héros.
-9. Enregistrez avec `Ctrl + S`.
+1. Ouvrez `L_Plateau`. Depuis le Content Browser, glissez `SM_AutomotiveTP_Car`, dans `ConceptCar/Car`, jusque dans la vue 3D.
+2. Dans *Details*, réglez sa *Location* à 0, 0, 0 et sa *Rotation* à 0, 0, 0, puis nommez l'acteur `ConceptCar` avec `F2`. Son avant regarde vers +X, son flanc gauche vers −Y.
+3. Enregistrez `L_Plateau` avec `Ctrl + S` : c'est l'état de votre projet pour la suite de la semaine.
+4. *Save Current Level As...* dans `TRL01/Maps`, sous le nom `L_MiseEnPlace`. La suite de l'atelier se fait dans ce niveau.
+5. Sélectionnez `ConceptCar` et lisez sa *Location* : c'est le centre de la voiture, au sol.
+6. Placez un *Empty Actor*, nommez-le `Tournette`, et posez-le à ces X et Y, Z à 0.
+7. Placez le podium, à ses cotes, centré sur `Tournette`.
+8. Montez la ConceptCar de 10 cm : elle se pose sur le podium.
+9. Attachez dans l'Outliner le podium et la ConceptCar à `Tournette`.
+10. Réglez la *Rotation* Z de `Tournette` à `45` : la voiture et le podium tournent ensemble, sans que la voiture glisse. Revenez à 0.
+11. Enregistrez quatre signets, aux places que le chapitre 5 donnera à ses caméras : `Ctrl + 1` pour la vue héros, depuis la diagonale avant gauche du plateau, à environ 11,5 m de la voiture, l'œil à 55 cm du sol ; `Ctrl + 2` pour le profil, face au flanc gauche, à environ 9,5 m, à hauteur de caisse ; `Ctrl + 3` pour le détail, devant la voiture à gauche, à environ 6,5 m de la roue avant gauche, l'œil à 45 cm du sol ; `Ctrl + 4` pour la vue de dessus, au zénith, à environ 22 m. Un signet n'a pas de focale : la vue de travail ne montre pas exactement le cadre de la future image, et le chapitre 5 posera une vraie caméra à cette place, légèrement inclinée pour la vue héros.
+12. Enregistrez avec `Ctrl + S`.
 
 > [!TIP]
 > Placez chaque pièce avant de l'attacher : une fois attachée, sa *Location* s'exprime par rapport à son parent, et les cotes de la liste ne s'appliquent plus telles quelles. Si vous devez corriger une pièce déjà attachée, détachez-la, corrigez, puis rattachez-la.
@@ -1017,7 +1020,7 @@ Une seule valeur a changé : la rotation de Tournette. La voiture et le podium o
 Le corrigé de l'atelier est la liste des cotes ci-dessus et la figure de la mise en place. L'atelier ne dépend d'aucun fichier : si vous avez perdu votre travail, repartez de `L_Plateau`.
 
 > [!NOTE]
-> Demain, vous repartez de votre projet du jour. S'il est perdu, réinstallez le projet de base (`TRL01_ch1_projet.zip`, section 1), puis refaites les gestes de configuration du jour : la navigation en AZERTY (section 4), le plugin *USD Importer* et les unités (section 5), l'arborescence et la migration du cyclo depuis `TRL01_PhotoStudio` (section 6).
+> Demain, vous repartez de votre projet du jour. S'il est perdu, réinstallez le projet de départ (`TRL01_ch1_projet.zip`, section 1), puis refaites les gestes du jour : la navigation en AZERTY (section 4), le plugin *USD Importer* et les unités (section 5), l'arborescence et la migration de la ConceptCar et du cyclo depuis `TRL01_PhotoStudio` (section 6), et la ConceptCar posée dans `L_Plateau` (début de l'atelier).
 
 ```quiz
 question: "Dans votre mise en place, vous réglez la Rotation Z de Tournette à 90. Qu'est-ce qui tourne ?"

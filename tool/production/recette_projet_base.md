@@ -14,7 +14,7 @@ Les données et les réglages, eux, sont ceux d'UE 5.8 : le modèle *Automotive 
 
 ## 1. Les références
 
-1. Ouvrir *CarRendering_final* **[Formateur, ou MCP en lecture seule]**.
+1. Ouvrir *CarRendering_final* **[Formateur]**. Pas de MCP ici : il faudrait activer son plugin dans le projet, donc y écrire.
 2. Faire quatre captures de référence, à garder dans `_resources/plans/apercus/reference_carrendering/` :
    - la vue d'ensemble du plateau ;
    - les trois images fixes du formateur (`Stillshot_Cam01` à `03`).
@@ -25,13 +25,14 @@ Les données et les réglages, eux, sont ceux d'UE 5.8 : le modèle *Automotive 
 
 ## 2. Le projet neuf [Formateur]
 
-1. Dans le lanceur, créer un projet UE 5.8 depuis *Automotive Product Design & Manufacturing > Blank*, nommé `TRL01_Imagerie`, dans `C:\TRL01\Production\`. C'est exactement la démonstration du chapitre 1.
+1. Dans le lanceur, créer un projet UE 5.8 depuis *Automotive Product Design & Manufacturing > Blank*, nommé `TRL01_Imagerie`, dans `Documents\Unreal Projects\`, avec les autres projets du formateur. C'est exactement la démonstration du chapitre 1.
 2. **Ce que le modèle apporte** (constaté dans `Templates/TP_MFG_BlankBP` d'UE 5.8) :
    - **les plugins :** Datasmith Importer, Datasmith CAD Importer, Datasmith C4D Importer, Interchange, Dataprep, Variant Manager, Sun Position, HDRI Backdrop, Python, Modeling Tools, Movie Render Queue et sa passe de masques (*Movie Render Queue Additional Render Passes*), AxF. *Sequencer Scripting* est désactivé par le modèle ;
    - **les réglages de rendu :** ray tracing matériel, Lumen avec l'éclairage par impact pour les réflexions (`r.Lumen.HardwareRayTracing.LightingMode=1`), réflexions des translucides au premier plan, Substrate actif, *Auto Exposure* et *Motion Blur* désactivés par défaut. Ce sont les réglages qu'Epic a choisis pour l'automobile ;
    - **le contenu :** le niveau `/Game/Main` et le dossier `/Game/InterchangePipeline/`.
 3. Vérifier que le Path Tracing est actif (*Project Settings > Rendering > Hardware Ray Tracing*). **À relever :** s'il fallait l'activer.
 4. **Ne pas activer** *USD Importer* : c'est le geste du jour 1.
+5. **Les outils de production** (fait le 2 décembre) : *Unreal MCP* et *All Toolsets*, avec le démarrage automatique du serveur, et *Enable Remote Execution* du plugin Python, lié à 127.0.0.1. Ils ne partent jamais dans un paquet (étape 10).
 
 ## 3. La ConceptCar d'UE 5.8 (éditeur fermé)
 
@@ -118,9 +119,10 @@ Les données et les réglages, eux, sont ceux d'UE 5.8 : le modèle *Automotive 
 
 ## 10. L'emballage
 
-1. Supprimer `Saved\`, `Intermediate\` et `DerivedDataCache\`.
-2. Zipper le dossier `TRL01_Imagerie\` **sans** `Content\ConceptCar\` (contenu d'Epic) : `TRL01_ch1_projet.zip`.
-3. Le publier dans la release `exercices`.
+1. Retirer les outils de production : désactiver *Unreal MCP* et *All Toolsets*, retirer *Enable Remote Execution*, supprimer `.mcp.json`. Ni le `.uproject` ni `Config\DefaultEngine.ini` ne doivent plus les citer.
+2. Supprimer `Saved\`, `Intermediate\` et `DerivedDataCache\`.
+3. Zipper le dossier `TRL01_Imagerie\` **sans** `Content\ConceptCar\` (contenu d'Epic) : `TRL01_ch1_projet.zip`.
+4. Le publier dans la release `exercices`.
 
 ## 11. Les captures du support
 

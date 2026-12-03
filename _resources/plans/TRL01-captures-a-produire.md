@@ -22,8 +22,8 @@ Format conseillé : JPG, 1920 px de large pour une figure pleine largeur, 1280 p
 | `placeholder_epic_launcher_library_unreal.jpg` | côte à côte | Figure 1.5 : Le lanceur Epic Games, onglet Unreal Engine, page Library : la version 5.8 installée, son bouton Launch, et la liste My Projects avec TRL01_Imagerie. |
 | `placeholder_project_browser_mfg_blank_unreal.jpg` | pleine largeur | Figure 1.6 : Le navigateur de projets : la catégorie Automotive Product Design & Manufacturing, le modèle Blank sélectionné, l'emplacement et le nom du projet en bas. |
 | `placeholder_shader_compiling_unreal.jpg` | côte à côte | Figure 1.7 : La notification de compilation des shaders, en bas à droite de l'éditeur, avec le nombre de shaders restants. |
-| `placeholder_plateau_outliner_unreal.jpg` | pleine largeur | Figure 1.8 : Le niveau L_Plateau à l'ouverture : la ConceptCar devant le mur courbe, et à droite la liste des acteurs du niveau. |
-| `placeholder_lumen_panneau_conceptcar_unreal.jpg` | pleine largeur | Figure 1.9 : Un grand panneau blanc posé à côté de la ConceptCar : la carrosserie le reflète et reçoit la lumière qu'il renvoie, aussitôt, sans aucun calcul préalable. |
+| `placeholder_plateau_outliner_unreal.jpg` | pleine largeur | Figure 1.8 : Le niveau L_Plateau à l'ouverture : le sol et le mur courbe en gris, sous le ciel par défaut, et à droite la liste des acteurs du niveau. |
+| `placeholder_lumen_panneau_conceptcar_unreal.jpg` | pleine largeur | Figure 1.9 : Dans la scène de démonstration, un grand panneau blanc posé à côté des shader balls : elles le reflètent et reçoivent la lumière qu'il renvoie, aussitôt, sans aucun calcul préalable. |
 | `placeholder_nanite_triangles_piece_cao_unreal.jpg` | côte à côte | Figure 1.10 : Une pièce CAO dense du chapitre 2, vue avec le mode de visualisation des triangles de Nanite : chaque couleur est un groupe de triangles géré à part. |
 | `placeholder_lit_path_tracing_unreal.jpg` | côte à côte | Figure 1.11 : La même vue en mode Lit, le temps réel, à gauche, et en mode Path Tracing, après quelques secondes de calcul, à droite. |
 | `placeholder_project_folder_explorer_unreal.jpg` | côte à côte | Figure 1.12 : Le dossier du projet TRL01_Imagerie dans l'Explorateur Windows : le fichier .uproject, les dossiers Config, Content et Saved. |
@@ -31,7 +31,7 @@ Format conseillé : JPG, 1920 px de large pour une figure pleine largeur, 1280 p
 | `placeholder_main_toolbar_unreal.jpg` | pleine largeur | Figure 1.14 : La barre d'outils principale : l'enregistrement, le sélecteur de mode, l'ajout rapide et Cinematics à gauche ; Play, Platforms et Settings, que la formation n'utilise pas ou peu, à droite. |
 | `placeholder_viewport_toolbar_unreal.jpg` | côte à côte | Figure 1.15 : La barre d'outils de la vue 3D : outils de transformation et aimantations à gauche, point de vue, mode d'affichage et menu Show à droite. |
 | `placeholder_outliner_panel_unreal.jpg` | côte à côte | Figure 1.16 : L'Outliner du niveau L_Plateau : la liste des acteurs, l'œil de chaque ligne et la barre de recherche. |
-| `placeholder_details_panel_unreal.jpg` | côte à côte | Figure 1.17 : Le panneau Details de l'acteur ConceptCar : son composant en haut, la barre de recherche, la catégorie Transform, puis ses cinq emplacements de matériau. |
+| `placeholder_details_panel_unreal.jpg` | côte à côte | Figure 1.17 : Le panneau Details d'une shader ball de la scène de démonstration : son composant en haut, la barre de recherche, la catégorie Transform, puis ses emplacements de matériau. |
 | `placeholder_place_actors_panel_unreal.jpg` | côte à côte | Figure 1.18 : Le panneau Place Actors, catégorie Shapes ouverte : Cube, Sphere, Cylinder, Cone et Plane. |
 | `placeholder_modes_menu_unreal.jpg` | côte à côte | Figure 1.19 : Le sélecteur de mode ouvert, avec Selection Mode actif. |
 | `placeholder_window_load_layout_unreal.jpg` | côte à côte | Figure 1.20 : Le menu Window, sous-menu Load Layout, pour revenir à la disposition d'origine des panneaux. |
@@ -50,8 +50,8 @@ Format conseillé : JPG, 1920 px de large pour une figure pleine largeur, 1280 p
 | `placeholder_engine_scalability_unreal.jpg` | côte à côte | Figure 1.33 : Le panneau Engine Scalability Settings, sur Epic, et le compteur d'images par seconde affiché dans la vue 3D. |
 | `placeholder_content_drawer_unreal.jpg` | pleine largeur | Figure 1.34 : Le Content Drawer ouvert en bas de l'éditeur : l'arborescence à gauche, les assets du dossier sélectionné à droite, la recherche et les filtres en haut. |
 | `placeholder_content_browser_settings_unreal.jpg` | côte à côte | Figure 1.35 : Le menu Settings du Content Browser, avec Show Engine Content coché, et le dossier Engine/BasicShapes ouvert. |
-| `placeholder_trl01_folder_tree_unreal.jpg` | côte à côte | Figure 1.36 : L'arborescence TRL01 complète dans le Content Browser, avec ses sous-dossiers, à côté du dossier ConceptCar. |
-| `placeholder_naming_plateau_unreal.jpg` | côte à côte | Figure 1.37 : Le dossier TRL01/Environment/Plateau, nommé selon la nomenclature : le maillage SM_Plateau_Mur, le matériau M_Decor, ses instances MI_Plateau_Mur et MI_Plateau_Sol, et les textures T_Plateau_ suffixées. |
+| `placeholder_trl01_folder_tree_unreal.jpg` | côte à côte | Figure 1.36 : L'arborescence TRL01 complète dans le Content Browser, avec ses sous-dossiers, à côté du dossier InterchangePipeline. |
+| `placeholder_naming_plateau_unreal.jpg` | côte à côte | Figure 1.37 : Le dossier TRL01/Environment/Plateau : le maillage SM_Plateau_Mur, nommé selon la nomenclature. |
 | `placeholder_save_current_level_as_unreal.jpg` | côte à côte | Figure 1.38 : La fenêtre Save Current Level As : le dossier TRL01/Maps sélectionné, le nom L_Decouverte saisi. |
 | `placeholder_migrate_dialog_unreal.jpg` | côte à côte | Figure 1.39 : La liste des assets à migrer : SM_HalfDome, ses instances de matériau, son matériau parent et ses textures. |
 | `placeholder_move_here_menu_unreal.jpg` | côte à côte | Figure 1.40 : Le menu qui s'ouvre après un glisser sur un dossier : Move Here pour déplacer, Copy Here pour copier. |
