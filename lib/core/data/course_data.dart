@@ -9,6 +9,12 @@ import 'chapter4_data.dart';
 import 'chapter5_data.dart';
 import 'chapter6_data.dart';
 
+/// Nombre de chapitres de la formation publiés dans l'application : les suivants s'affichent
+/// « En préparation », sans contenu ni points clés. Tous par défaut (développement, tests) ;
+/// une version de diffusion le fixe à la compilation, par exemple
+/// `--dart-define=TRL01_CHAPITRES_PUBLIES=1` (voir `tool/build_release.ps1`).
+const int chapitresPublies = int.fromEnvironment('TRL01_CHAPITRES_PUBLIES', defaultValue: 99);
+
 /// Section de la barre latérale à laquelle appartient un chapitre : les bases, la formation, puis
 /// « Pour aller plus loin », les défis facultatifs hors programme.
 enum CourseSection { bases, formation, plusLoin }
@@ -52,11 +58,20 @@ class CourseChapter {
 
   final IconData icon;
 
+  /// Contenu rédigé du chapitre, publié ou non.
+  final List<ContentModule> _modules;
+
+  /// Points clés rédigés, publiés ou non.
+  final List<ChapterPoint> _points;
+
+  /// Le chapitre est-il publié dans cette version de l'application (voir [chapitresPublies]) ?
+  bool get isPublished => section != CourseSection.formation || number <= chapitresPublies;
+
   /// Contenu du chapitre. Vide : le chapitre s'affiche « en préparation ».
-  final List<ContentModule> modules;
+  List<ContentModule> get modules => isPublished ? _modules : const [];
 
   /// Points clés présentés sur l'écran Programme.
-  final List<ChapterPoint> points;
+  List<ChapterPoint> get points => isPublished ? _points : const [];
 
   /// Le contenu de base manque encore, mais le chapitre a déjà des modules (un défi
   /// facultatif, par exemple) : il s'ouvre, et garde son badge « En préparation ».
@@ -71,10 +86,11 @@ class CourseChapter {
     required this.title,
     required this.objective,
     required this.icon,
-    required this.modules,
-    this.points = const [],
+    required List<ContentModule> modules,
+    List<ChapterPoint> points = const [],
     this.baseContentPending = false,
-  });
+  })  : _modules = modules,
+        _points = points;
 
   bool get isBasics => section == CourseSection.bases;
 

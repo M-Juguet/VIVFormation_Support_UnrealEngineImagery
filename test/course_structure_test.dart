@@ -43,8 +43,8 @@ void main() {
     }
   });
 
-  test('chaque chapitre annonce ses points clés, avec des ancres de son chapitre', () {
-    for (final c in chapters) {
+  test('chaque chapitre publié annonce ses points clés, avec des ancres de son chapitre', () {
+    for (final c in chapters.where((c) => c.isPublished)) {
       expect(c.points, isNotEmpty, reason: c.route);
       for (final p in c.points) {
         expect(p.targetModuleId.startsWith('ch${c.number}_'), isTrue, reason: '${c.route} : ${p.targetModuleId}');

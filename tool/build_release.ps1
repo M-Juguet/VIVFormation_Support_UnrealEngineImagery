@@ -18,13 +18,21 @@
 .PARAMETER SkipBuild
   Ne recompile pas l'application, ne refait que l'installeur.
 
+.PARAMETER ChapitresPublies
+  Nombre de chapitres de la formation publiés dans cette version : les suivants s'affichent
+  « En préparation ». 0 (par défaut) : tous les chapitres rédigés sont publiés.
+
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File tool\build_release.ps1 -ChapitresPublies 1
+
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File tool\build_release.ps1
 #>
 param(
   [string]$Flutter = "",
   [string]$Iscc = "",
-  [switch]$SkipBuild
+  [switch]$SkipBuild,
+  [int]$ChapitresPublies = 0
 )
 
 $ErrorActionPreference = 'Stop'
@@ -56,7 +64,12 @@ if (-not $Iscc) {
 
 # --- Compilation de l'application ----------------------------------------------
 if (-not $SkipBuild) {
-  & $Flutter build windows --release
+  $buildArgs = @('build', 'windows', '--release')
+  if ($ChapitresPublies -gt 0) {
+    $buildArgs += "--dart-define=TRL01_CHAPITRES_PUBLIES=$ChapitresPublies"
+    Write-Host "Chapitres publiés : 1 à $ChapitresPublies"
+  }
+  & $Flutter @buildArgs
   if ($LASTEXITCODE -ne 0) { throw "La compilation Flutter a échoué." }
 }
 
