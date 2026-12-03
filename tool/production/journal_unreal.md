@@ -68,6 +68,19 @@ Canaux : **MCP** (serveur d'Epic, par `ue_mcp.py`), **Python** (exécution à di
 - **Fichiers :** `tool/production/emballer_projet.py` : retire les plugins `ModelContextProtocol` et `AllToolsets`, la section Python à distance et le `.mcp.json`, supprime `Saved`, `Intermediate`, `DerivedDataCache`, refuse l'archive si du contenu d'Epic ou de Fab reste, puis zippe. Résultat : `Documents\Unreal Projects\TRL01_ch1_projet.zip`, 0,1 Mo, 14 fichiers.
 - **Contrôle de l'archive livrée :** extraite dans un dossier neuf et ouverte : démarrage en 10,6 s sur `L_Plateau`, *Map Check* sans erreur ni avertissement, MCP absent comme prévu. Éditeur fermé par `taskkill` simple (sans `/F`), proprement.
 
+## 3 décembre 2026 · Les captures du chapitre 1
+
+- **Fichiers :** projet de capture = l'archive livrée `TRL01_ch1_projet.zip` extraite dans le dossier temporaire, `activer_pilotage.py` ; la ConceptCar et le cyclo copiés dans `Content` (l'état d'après la migration de la section 6).
+- **MCP :** `tool/production/slate.py` réunit les gestes d'interface. Une capture Slate de la fenêtre entière (`Screenshot` de `w1`) et l'arbre `Snapshot` permettent de découper chaque panneau ; dans l'arbre, **les positions sont en pixels physiques et les tailles en pixels logiques** (à multiplier par l'échelle d'affichage).
+- **Constat important :** l'éditeur en arrière-plan ne redessine pas sa vue 3D : les captures Slate montraient une image ancienne. Le remède : `ConfigSettingsToolset.SetSectionProperties` sur `Editor / General / EditorPerformanceSettings`, `{"bThrottleCPUWhenNotForeground": false}`. `CaptureViewport`, lui, recalcule toujours son image.
+- **Constat :** un chargement de niveau par Python laisse le sélecteur de mode sur « No Active Mode » : `slate.activer_selection` rouvre le menu et choisit *Selection*.
+- **MCP :** menus ouverts par `Click`, capturés seuls (`Screenshot` de la fenêtre du menu, à repérer comme la plus haute des fenêtres secondaires, infobulles exclues), puis composés sous leur bouton avec Pillow.
+- **Python :** un acteur vide créé par `spawn_actor_from_class(unreal.Actor)` a une racine **mobile** : une forme statique refuse de s'y attacher (`get_attach_parent_actor()` reste `None`). Le remède : `root_component.set_mobility(STATIC)`, comme l'*Empty Actor* de l'éditeur.
+- **MCP :** passage en *Path Tracing* par le menu des modes d'affichage, 25 s d'accumulation, capture Slate de la vue.
+- **Projet :** `bDisplayUnitsOnComponentTransforms` se règle dans `Project / Editor / EditorProjectAppearanceSettings`.
+- **Constat :** le formateur a déplacé la fenêtre de l'éditeur sur un autre écran pendant les captures : les cadrages doivent se calculer d'après les widgets, jamais en pixels fixes.
+- **Résultat :** 23 figures sur 50, mises au format par `ch1/finaliser_captures_ch1.py` dans `assets/images` (1,8 Mo). Restent : le lanceur, le navigateur de projets, la compilation des shaders, l'Explorateur, les fenêtres modales (*Save Current Level As*, *Migrate*), les fenêtres de réglages, le panneau *Place Actors*, le schéma de navigation, la pièce CAO, les visuels visés.
+
 ## 3 décembre 2026 · L'exposition physique revue avec le formateur
 
 - **Formateur :** l'éditeur avait été fermé pour la nuit. Le formateur a testé de son côté : HDRI à l'intensité 1 et à la taille 1 500 m, appareil à f/4, 1/60 s, ISO 100, compensation **+12**, soleil masqué dans l'éditeur (`is_temporarily_hidden_in_editor`). L'image est juste à l'œil.

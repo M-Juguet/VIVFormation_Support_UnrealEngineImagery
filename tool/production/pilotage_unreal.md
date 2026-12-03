@@ -149,6 +149,14 @@ Les dépendances suivent, sous le même chemin.
 - **chez Epic :** le modèle *MFG Blank* éclaire sa scène par un *SunSky* à 75 000 lux, en exposition automatique physique (EV100 de −10 à 20) ; la documentation (*Using Physical Lighting Units*) donne les unités : lux pour la *Directional Light*, cd/m² pour la *Sky Light* et l'émissif (valeur du pixel × intensité), candelas par défaut pour les lampes ;
 - **repères de photométrie** (hors documentation d'Epic) : soleil de 70 000 à 100 000 lux selon sa hauteur, ciel clair de 10 000 à 25 000 lux au sol, ciel de jour de quelques milliers de cd/m² ; règle du « f/16 au soleil » : EV 15 à ISO 100.
 
+**Capturer l'interface (outillage `tool/production/slate.py`) :**
+- **avant tout,** couper le ralentissement en arrière-plan, sans quoi la vue 3D n'est pas redessinée : `ConfigSettingsToolset.SetSectionProperties` sur `Editor / General / EditorPerformanceSettings` avec `{"bThrottleCPUWhenNotForeground": false}` ;
+- capturer la fenêtre entière (`Screenshot` de `w1`) et découper d'après l'arbre `Snapshot` : positions en pixels physiques, tailles en pixels logiques ;
+- un menu ouvert est une fenêtre à part : la capturer seule, puis la composer sous son bouton ;
+- après un `load_level` par Python, remettre *Selection Mode* (`slate.activer_selection`).
+
+**Attacher des acteurs en Python :** un acteur vide (`spawn_actor_from_class(unreal.Actor)`) a une racine mobile ; une forme statique ne s'y attache pas. Régler d'abord `racine.root_component.set_mobility(unreal.ComponentMobility.STATIC)`, puis `enfant.attach_to_actor(racine, '', KEEP_WORLD, KEEP_WORLD, KEEP_WORLD, False)`.
+
 **Repérer le soleil d'une HDRI dans la scène :** capturer le ciel dans quatre directions (12 mm, pitch égal à la hauteur du soleil) et prendre le barycentre des pixels saturés. L'azimut tourne avec le lacet de l'acteur.
 
 **Capturer avec une focale donnée :** `tool/production/capturer_camera.py <dossier> <nom> x y z roll pitch yaw focale` crée une *CineCamera* temporaire (capteur 36 × 20,25 mm), la pilote, capture, puis la supprime.
